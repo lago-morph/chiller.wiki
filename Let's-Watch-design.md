@@ -13,7 +13,7 @@ The application is broken into three tiers.  A web front end tier that renders h
 ## API
 ### User
 - /user/login/{username}.  GET will attempt to log in with the given credentials and return a user session token.  Initially, credentials are only a user name with alphabetic and numeric characters (no password)
-- /user/create POST will create login if the name is not already taken.  Creating a user consists of simply providing a valid user name (alphabetic and numeric characters) 
+- /user/create POST will create login if the name is not already taken.  Input is JSON user document with name filled in.  Creating a user consists of providing a valid user name (alphabetic and numeric characters) 
 ### Movies
 - /movies/list/{username} - will show a list of a user's movies.
 - /movies/add/{username} - POST will add a movie to the given user's list.  Movie name can be string of any ASCII printable characters.
