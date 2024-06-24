@@ -35,7 +35,7 @@ flowchart LR
   classDef ingressClass fill:#ffa
   subgraph cluster
     direction LR
-    ingress:::ingressClass ---> GET/movielist
+    ingress:::ingressClass --> GET/movielist
     subgraph frontend
         direction TB
         GET/movielist
@@ -61,15 +61,15 @@ flowchart LR
   GET/user/login -.-> api-GET/user/login/username
   POST/user/create -.-> api-POST/user/create
   POST/user/create -.-> api-GET/user/login/username
-  GET/user -- login ---> GET/user/login
-  GET/user -- create ---> POST/user/create
-  GET/user/login -- ok ---> GET/movielist
-  GET/user/login -- failed ---> GET/user
-  POST/user/create-- ok ---> GET/movielist
-  POST/user/create-- failed ---> GET/user
-  GET/user/logout ---> GET/user
-  GET/movielist -- not logged in ---> GET/user
-  GET/movielist ---> POST/movielist/add ---> GET/movielist
+  GET/user -- login --> GET/user/login
+  GET/user -- create --> POST/user/create
+  GET/user/login -- ok --> GET/movielist
+  GET/user/login -- failed --> GET/user
+  POST/user/create-- ok --> GET/movielist
+  POST/user/create-- failed --> GET/user
+  GET/user/logout --> GET/user
+  GET/movielist -- not logged in --> GET/user
+  GET/movielist --> POST/movielist/add --> GET/movielist
 
 api-POST/movies/add/userID -.-> db 
         api-GET/movies/list/userID -.-> db
