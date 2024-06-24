@@ -27,3 +27,9 @@ Run API server
 cd ~/chiller/api
 python3 -m chiller_api
 ```
+
+Run unit tests
+```
+cd ~/chiller/api/chiller_api/tests
+pytest > pytest.out
+```
