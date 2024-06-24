@@ -14,10 +14,14 @@ mkdir ~/run/chiller_api
 cd ~/run/chiller_api
 python3 -m venv .venv
 . .venv/bin/activate
+pip3 install pytest
 pip3 install -r ~/chiller/api/requirements.txt
+pip3 install -r ~/chiller/api/test-requirements.txt
+deactivate
 ```
 Run API server
 ```
+. ~/run/chiller_api/.venv/bin/activate
 cd ~/chiller/api
 python3 -m chiller_api
 ```
