@@ -4,15 +4,22 @@
   - sql
   - test_data
 - api
-  - chiller_server
+  - chiller_api
     - controllers
     - models
     - swagger
     - test
 - sdk
   - docs
-  - chiller_client
+  - chiller_api_client
     - api
     - models
   - test
   - integration_test
+- frontend
+  - chiller
+    - templates
+      - movies
+      - user
+    - static
+  - test
