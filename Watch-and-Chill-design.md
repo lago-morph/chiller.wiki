@@ -23,6 +23,57 @@ Note, there is overlap between the routes on the website and the API paths.  The
 ### Movies
 - GET /movies/list/{userID} - will show a list of a user's movies.
 - POST /movies/add/{userID} - POST will add a movie to the given user's list.  Movie name can be string of any ASCII printable characters.  Note that movie names do not need to be unique (there is no separate movie table in the data store)
+### Diagram
+```mermaid
+%%{init: {"flowchart": {"htmlLabels": false}} }%%
+flowchart LR
+  subgraph cluster
+    direction TB
+    ingress ---> GET/movielist
+    subgraph frontend
+        direction TB
+        GET/movielist
+        POST/movielist/add
+        GET/user
+        GET/user/login
+        POST/user/create
+        GET/user/logout
+    end
+    subgraph database
+      db[(MySQL)]
+    end
+    subgraph api
+        direction BT
+        api-POST/movies/add/userID["`POST/movies/add/{userID}`"] 
+        api-GET/movies/list/userID["`GET/movies/list/{userID}`"] 
+        api-GET/user/login/username["`GET/user/login/{username}`"]
+        api-POST/user/create[POST/user/create]
+    end
+  end
+  GET/movielist -.-> api-GET/movies/list/userID
+  POST/movielist/add -.-> api-POST/movies/add/userID
+  GET/user/login -.-> api-GET/user/login/username
+  POST/user/create -.-> api-POST/user/create
+  POST/user/create -.-> api-GET/user/login/username
+  GET/user -- login ---> GET/user/login
+  GET/user -- create ---> POST/user/create
+  GET/user/login -- ok ---> GET/movielist
+  GET/user/login -- failed ---> GET/user
+  POST/user/create-- ok ---> GET/movielist
+  POST/user/create-- failed ---> GET/user
+  GET/user/logout ---> GET/user
+  GET/movielist -- not logged in ---> GET/user
+  GET/movielist ---> POST/movielist/add ---> GET/movielist
+
+api-POST/movies/add/userID ---> db 
+        api-GET/movies/list/userID ---> db
+        api-GET/user/login/username ---> db
+        api-POST/user/create ---> db
+
+
+
+  User --> ingress
+```
 
 ## Data storage
 Users and movie lists are stored in a (TBD - maybe .ini file, maybe SQLite db, maybe redis, maybe MySQL)
