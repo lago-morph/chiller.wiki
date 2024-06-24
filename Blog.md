@@ -2,7 +2,11 @@
 Added a flow diagram to the wiki page on application design.  Using [Mermaid](https://mermaid.js.org/syntax/flowchart.html), which is integrated into the GitHub wiki rendering software.
 
 Goals for today:
-- [ ] Run chiller_api spec through OpenAPI linter to see if there are simple changes to make now before really getting into things
+- [x] Run chiller_api spec through OpenAPI linter to see if there are simple changes to make now before really getting into things
+  - It seems that there are a few [problems](https://ratemyopenapi.com/report/c9fda67a-49a4-4849-8b87-7bdbe50509c1) after running it through [RateMyOpenAPI](https://ratemyopenapi.com/)
+    1. I do not specify a server for my API.  Not quite sure how I should do that, as the API will be private and not accessible from outside the cluster the application is deployed to.  Maybe this has another use?
+    2. I am using path arguments during a POST operation (/movies/add).  I should change the schema for the POST to be a compound document that includes both a user object and a movie object
+    3. There is no default security defined.  This will get filled out later, when I add OAuth for user authentication, and JWT + [Open Policy Agent](https://github.com/open-policy-agent/opa) for user authorization within the application
 - [ ] Get python-flask code generated for the API layer into github repo
   - [ ] get repo checked out and set up authentication tokens
   - [ ] make sure unit tests run (with nothing in them)
