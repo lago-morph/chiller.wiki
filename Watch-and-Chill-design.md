@@ -26,10 +26,16 @@ Note, there is overlap between the routes on the website and the API paths.  The
 ### Diagram
 ```mermaid
 %%{init: {"flowchart": {"htmlLabels": false}} }%%
+
+
 flowchart LR
+  classDef apiClass fill:#bfb
+  classDef dbClass fill:#8df
+  classDef userClass fill:#fcc
+  classDef ingressClass fill:#ffa
   subgraph cluster
-    direction TB
-    ingress ---> GET/movielist
+    direction LR
+    ingress:::ingressClass ---> frontend
     subgraph frontend
         direction TB
         GET/movielist
@@ -39,15 +45,15 @@ flowchart LR
         POST/user/create
         GET/user/logout
     end
-    subgraph database
-      db[(MySQL)]
-    end
     subgraph api
         direction BT
-        api-POST/movies/add/userID["`POST/movies/add/{userID}`"] 
-        api-GET/movies/list/userID["`GET/movies/list/{userID}`"] 
-        api-GET/user/login/username["`GET/user/login/{username}`"]
-        api-POST/user/create[POST/user/create]
+        api-POST/movies/add/userID["`POST/movies/add/{userID}`"]:::apiClass
+        api-GET/movies/list/userID["`GET/movies/list/{userID}`"]:::apiClass
+        api-GET/user/login/username["`GET/user/login/{username}`"]:::apiClass
+        api-POST/user/create[POST/user/create]:::apiClass
+    end
+    subgraph database
+      db[(DB)]:::dbClass
     end
   end
   GET/movielist -.-> api-GET/movies/list/userID
@@ -65,14 +71,14 @@ flowchart LR
   GET/movielist -- not logged in ---> GET/user
   GET/movielist ---> POST/movielist/add ---> GET/movielist
 
-api-POST/movies/add/userID ---> db 
-        api-GET/movies/list/userID ---> db
-        api-GET/user/login/username ---> db
-        api-POST/user/create ---> db
+api-POST/movies/add/userID -.-> db 
+        api-GET/movies/list/userID -.-> db
+        api-GET/user/login/username -.-> db
+        api-POST/user/create -.-> db
 
 
 
-  User --> ingress
+  user((user)):::userClass --> ingress
 ```
 
 ## Data storage
