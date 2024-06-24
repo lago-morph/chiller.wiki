@@ -5,11 +5,11 @@ Goals for today:
 - [x] Run chiller_api spec through OpenAPI linter to see if there are simple changes to make now before really getting into things
   - It seems that there are a few [problems](https://ratemyopenapi.com/report/c9fda67a-49a4-4849-8b87-7bdbe50509c1) after running it through [RateMyOpenAPI](https://ratemyopenapi.com/)
     1. I do not specify a server for my API.  Not quite sure how I should do that, as the API will be private and not accessible from outside the cluster the application is deployed to.  Maybe this has another use?
-    2. [ ] I am using path arguments during a POST operation (/movies/add).  I should change the schema for the POST to be a compound document that includes both a user object and a movie object
+    2. I am using path arguments during a POST operation (/movies/add).  I should change the schema for the POST to be a compound document that includes both a user object and a movie object.  But I'm not going to do that right now.
     3. There is no default security defined.  This will get filled out later, when I add OAuth for user authentication, and JWT + [Open Policy Agent](https://github.com/open-policy-agent/opa) for user authorization within the application
-- [ ] Get python-flask code generated for the API layer into github repo
-  - [ ] get repo checked out and set up authentication tokens
-  - [ ] make sure unit tests run (with nothing in them)
+- [x] Get python-flask code generated for the API layer into github repo
+  - [x] get repo checked out and set up authentication tokens
+  - [x] make sure unit tests run (with nothing in them)
   - I had to do several things:
     1. Edit requirements.txt so the connection package would be less than 3.0.  First line changed to connexion >= 2.6.0, < 3.0
     2. Both chiller_api/\_\_init\_\_.py and chiller_api/controllers/\_\_init\_\_.py had null characters and nothing else.  Had to delete those
@@ -19,8 +19,9 @@ Goals for today:
 - [ ] create and get running real unit tests for API layer 
   - lean on Flask [tutorial section on unit tests](https://flask.palletsprojects.com/en/3.0.x/tutorial/tests/)
   - use local .ini files for data storage
-- [ ] Generate Python SDK from openapi spec and get into git repo
-  - [ ] Make sure SDK unit tests work (with nothing in them)
+- [x] Generate Python SDK from openapi spec and get into git repo
+  - [x] Make sure SDK unit tests work (with nothing in them)
+  - These just worked first time.  I guess the python code generator is maintained more than the python-flask one.
 - [ ] write real unit tests for SDK
 - [ ] Create SDK integration tests that work with live API code (requires environment variable to specify API URL root)
 - [x] Decide on and document repository directory structure
