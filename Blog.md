@@ -15,6 +15,7 @@ Goals for today:
     2. Both chiller_api/\_\_init\_\_.py and chiller_api/controllers/\_\_init\_\_.py had null characters and nothing else.  Had to delete those
     3. Ensure flask testing version ==0.8.1 in requirements.txt
     4. Ensure jsonschema < 4.18 (forced deprication of one of the methods)
+    5. Found a bug in the code generation.  I used "UserID" as a parameter for the movies api calls.  In generating the code in the api controller, it changes that to "user_id".  In generating code for the test cases, it leaves it as "UserID" in one place, and changes it to "user_id" in another.
 - [ ] create and get running real unit tests for API layer 
   - lean on Flask [tutorial section on unit tests](https://flask.palletsprojects.com/en/3.0.x/tutorial/tests/)
   - use local .ini files for data storage
