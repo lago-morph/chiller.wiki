@@ -1,4 +1,25 @@
-## 2024-06-24
+## 2024-06-24.02
+Added a flow diagram to the wiki page on application design.  Using [Mermaid](https://mermaid.js.org/syntax/flowchart.html), which is integrated into the GitHub wiki rendering software.
+
+Goals for today:
+- [ ] Run chiller_api spec through OpenAPI linter to see if there are simple changes to make now before really getting into things
+- [ ] Get python-flask code generated for the API layer into github repo
+  - [ ] get repo checked out and set up authentication tokens
+  - [ ] make sure unit tests run (with nothing in them)
+- [ ] create and get running real unit tests for API layer 
+  - lean on Flask [tutorial section on unit tests](https://flask.palletsprojects.com/en/3.0.x/tutorial/tests/)
+  - use local .ini files for data storage
+- [ ] Generate Python SDK from openapi spec and get into git repo
+  - [ ] Make sure SDK unit tests work with mocked api services (empty)
+  - [ ] write real unit tests for Python SDK
+- [ ] Create SDK integration tests that work with live API code (requires environment variable to specify API URL root)
+- [ ] Decide on and document repository directory structure
+- [ ] Document local development platform
+  - run in directory parallel to git working directory
+  - Do I want to try to use codespaces?
+  - Document the codegen process somewhere other than this blog
+
+## 2024-06-24.01
 Some fun tools I want to investigate (all from the [OpenAPI Tools](https://openapi.tools/) site)
 - [Mayhem](https://www.mayhem.security/api-security) takes an OpenAPI spec file and generates a stream of randomly-generated API calls.  I guess this is for fuzz testing the API.  Can use it to get some nice sample transactions for unit testing I suppose.  Exercises error handing and validation.
 - [RateMyOpenAPI](https://ratemyopenapi.com/) I guess evaluates the API file?
