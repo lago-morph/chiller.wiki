@@ -1,4 +1,8 @@
 - README.md
+- chiller_api.yaml
+- db
+  - sql
+  - test_data
 - api
   - chiller_server
     - controllers
@@ -8,5 +12,7 @@
 - sdk
   - docs
   - chiller_client
+    - api
+    - models
   - test
   - integration_test
