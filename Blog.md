@@ -1,0 +1,18 @@
+## 2024-06-23
+While Marta is working on updating her knowledge on creating micro services with C#, I am going to create a very minimal web application using Python and Flask.
+
+First, I created an OpenAPI 3 definition of the API we will use.  This was kind of an adventure because I was simultaneously learning the [OpenAPI spec](https://swagger.io/specification/) and trying to figure out how to use different graphical editors.  I browsed through [the list here](https://openapi.tools/#gui-editors) and used the first one I could understand and seemed to provide valid output.  I ended up doing a lot of work using a free account at [APIGit](https://apigit.com/) ([link to private repository](https://app.apigit.com/repository/jonathan/chiller)).  Unfortunately I can't make a free repository public.  Going forward I'll probably just edit the OpenAPI spec by hand and verify it using the online Swagger editor.  The online swagger doesn't do a very good job of creating new OpenAPI spec.  However it works well for finding errors in an already-written spec and telling you how to fix them.  There are a couple of versions.  [This is the stable version](https://editor.swagger.io/), and [this is the "next" version](https://editor-next.swagger.io/).  I used the stable version today, but may play around with the other one.  If I actually do much work with OpenAPI I will find a better solution than copying and pasting into various online editors.  I'll probably also convert it to JSON, since I hate the errors that come with a space being in the wrong place in yaml.
+
+After cleaning the code up that came out of APIGit, I used the Swagger code generator (V3) to generate server stubs for python-flask.  For future reference the full command line I used was
+```
+docker run --rm -v ${PWD}:/local swaggerapi/swagger-codegen-cli-v3 generate \
+    -i https://raw.githubusercontent.com/lago-morph/chiller/main/chiller_api.yaml \
+    -l python-flask \
+    -o /local/out2/python-flask \
+    -DpackageName=chiller_api
+```
+That exact command line may not work going forward because I'll probably move the OpenAPI reference file, and convert it to JSON.  So the -i argument will change.
+
+This seemed to do a pretty good job of generating basic stubs - now I just need to figure out how to get it to run locally, make appropriate unit tests (that will fail), then fill in the guts of the program.  For now I'll just store the data in some .ini files created locally to the api controllers.  Want to get it working on my local machine before I think about deployment in other environments.  Will add a MySQL (or something) data store that will be accessed via a network call later.
+
+The next step would be to write the pages that serve as the front end.  I'll probably just adapt the Flask [tutorial application](https://flask.palletsprojects.com/en/3.0.x/tutorial/) (and its [unit tests](https://flask.palletsprojects.com/en/3.0.x/tutorial/tests/)) for that, and use a python client SDK generated from swagger codegen.  It takes care of all the conversions between Python and JSON for the front end.
