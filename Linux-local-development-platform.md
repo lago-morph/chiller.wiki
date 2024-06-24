@@ -2,6 +2,11 @@ This assumes
 - the chiller repository is checked out into ~/chiller
 - the environment is Linux
 
+Make sure tox package is installed
+```
+apt install tox
+```
+
 Prepare environment (this is temporary, need to change)
 ```
 mkdir ~/run/chiller_api
