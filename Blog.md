@@ -14,10 +14,10 @@ Goals for today:
   - lean on Flask [tutorial section on unit tests](https://flask.palletsprojects.com/en/3.0.x/tutorial/tests/)
   - use local .ini files for data storage
 - [ ] Generate Python SDK from openapi spec and get into git repo
-  - [ ] Make sure SDK unit tests work with mocked api services (empty)
-  - [ ] write real unit tests for Python SDK
+  - [ ] Make sure SDK unit tests work (with nothing in them)
+- [ ] write real unit tests for SDK
 - [ ] Create SDK integration tests that work with live API code (requires environment variable to specify API URL root)
-- [ ] Decide on and document repository directory structure
+- [x] Decide on and document repository directory structure
 - [ ] Document local development platform
   - run in directory parallel to git working directory
   - Do I want to try to use codespaces?
