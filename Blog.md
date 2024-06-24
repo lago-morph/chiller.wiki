@@ -13,6 +13,8 @@ Goals for today:
   - I had to do several things:
     1. Edit requirements.txt so the connection package would be less than 3.0.  First line changed to connexion >= 2.6.0, < 3.0
     2. Both chiller_api/\_\_init\_\_.py and chiller_api/controllers/\_\_init\_\_.py had null characters and nothing else.  Had to delete those
+    3. Ensure flask testing version ==0.8.1 in requirements.txt
+    4. Ensure jsonschema < 4.18 (forced deprication of one of the methods)
 - [ ] create and get running real unit tests for API layer 
   - lean on Flask [tutorial section on unit tests](https://flask.palletsprojects.com/en/3.0.x/tutorial/tests/)
   - use local .ini files for data storage
