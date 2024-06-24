@@ -1,3 +1,11 @@
+## 2024-06-24
+Some fun tools I want to investigate
+- [Mayhem](https://www.mayhem.security/api-security) takes an OpenAPI spec file and generates a stream of randomly-generated API calls.  I guess this is for fuzz testing the API.  Can use it to get some nice sample transactions for unit testing I suppose.  Exercises error handing and validation.
+- [RateMyOpenAPI](https://ratemyopenapi.com/) I guess evaluates the API file?
+- [oapi-codegen](https://github.com/oapi-codegen/oapi-codegen) generates Go servers and clients from an OpenAPI spec
+- [Huma](https://huma.rocks/) a Go microframework
+- [Fuego](https://go-fuego.github.io/fuego/docs/) another Go framework
+
 ## 2024-06-23
 While Marta is working on updating her knowledge on creating micro services with C#, I am going to create a very minimal web application using Python and Flask.
 
