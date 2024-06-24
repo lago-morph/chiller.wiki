@@ -1,0 +1,17 @@
+This assumes
+- the chiller repository is checked out into ~/chiller
+- the environment is Linux
+
+Prepare environment (this is temporary, need to change)
+```
+mkdir ~/run/chiller_api
+cd ~/run/chiller_api
+python3 -m venv .venv
+. .venv/bin/activate
+pip3 install -r ~/chiller/api/requirements.txt
+```
+Run API server
+```
+cd ~/chiller/api
+python3 -m chiller_api
+```
