@@ -19,6 +19,8 @@ pip3 install -r ~/chiller/api/requirements.txt
 pip3 install -r ~/chiller/api/test-requirements.txt
 deactivate
 ```
+Note that it is important to install pytest and tox through pip3 while in a virtual environment so that it will use the proper python3 path.  Type `which python3` while in a virtual environment to see what I mean.
+
 Run API server
 ```
 . ~/run/chiller_api/.venv/bin/activate
