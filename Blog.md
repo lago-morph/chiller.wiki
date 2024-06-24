@@ -1,5 +1,5 @@
 ## 2024-06-24
-Some fun tools I want to investigate
+Some fun tools I want to investigate (all from the [OpenAPI Tools](https://openapi.tools/) site)
 - [Mayhem](https://www.mayhem.security/api-security) takes an OpenAPI spec file and generates a stream of randomly-generated API calls.  I guess this is for fuzz testing the API.  Can use it to get some nice sample transactions for unit testing I suppose.  Exercises error handing and validation.
 - [RateMyOpenAPI](https://ratemyopenapi.com/) I guess evaluates the API file?
 - [oapi-codegen](https://github.com/oapi-codegen/oapi-codegen) generates Go servers and clients from an OpenAPI spec
