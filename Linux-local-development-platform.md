@@ -4,7 +4,8 @@ This assumes
 
 Make sure tox package is installed
 ```
-apt install tox
+sudo apt -y install python3-pytest tox
+
 ```
 
 Prepare environment (this is temporary, need to change)
