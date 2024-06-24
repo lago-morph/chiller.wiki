@@ -25,9 +25,6 @@ Note, there is overlap between the routes on the website and the API paths.  The
 - POST /movies/add/{userID} - POST will add a movie to the given user's list.  Movie name can be string of any ASCII printable characters.  Note that movie names do not need to be unique (there is no separate movie table in the data store)
 ### Diagram
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false}} }%%
-
-
 flowchart LR
   classDef apiClass fill:#bfb
   classDef dbClass fill:#8df
@@ -47,9 +44,9 @@ flowchart LR
     end
     subgraph api
         direction BT
-        api-POST/movies/add/userID["`POST/movies/add/{userID}`"]:::apiClass
-        api-GET/movies/list/userID["`GET/movies/list/{userID}`"]:::apiClass
-        api-GET/user/login/username["`GET/user/login/{username}`"]:::apiClass
+        api-POST/movies/add/userID["POST/movies/add/{userID}"]:::apiClass
+        api-GET/movies/list/userID["GET/movies/list/{userID}"]:::apiClass
+        api-GET/user/login/username["GET/user/login/{username}"]:::apiClass
         api-POST/user/create[POST/user/create]:::apiClass
     end
     subgraph database
