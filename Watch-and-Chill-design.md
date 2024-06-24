@@ -35,7 +35,7 @@ flowchart LR
   classDef ingressClass fill:#ffa
   subgraph cluster
     direction LR
-    ingress:::ingressClass ---> frontend
+    ingress:::ingressClass ---> GET/movielist
     subgraph frontend
         direction TB
         GET/movielist
