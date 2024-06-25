@@ -44,6 +44,7 @@ Now you can use the token during HTTPS authentication (e.g., when typing `git pu
 
 To run Swagger Editor on local windows machine:
 ```
-docker run -d -p 80:8080 -e URL="https://raw.githubusercontent.com/lago-morph/chiller/main/chiller_api.yaml" swaggerapi/swagger-editor
+docker run -p 80:8080 -e URL="https://raw.githubusercontent.com/lago-morph/chiller/main/chiller_api.yaml" swaggerapi/swagger-editor
 ```
 Then it is accessible at [http://localhost](http://localhost)
+Can also run this "detached" with the `-d` argument.  If you detach it, then it is killed by running `docker ps` to find the container ID, then `docker kill <container ID>`.
