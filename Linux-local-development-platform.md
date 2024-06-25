@@ -41,3 +41,9 @@ We can do this with access tokens or ssh keys.  This will describe how to use fi
 3. In Linux shell, type `gh auth login`.  It will take you through an interactive process to add the token
 4. In Linux shell, type `gh auth setup-git`
 Now you can use the token during HTTPS authentication (e.g., when typing `git push -u origin main`)
+
+To run Swagger Editor on local windows machine:
+```
+docker run -d -p 80:8080 -e URL="https://raw.githubusercontent.com/lago-morph/chiller/main/chiller_api.yaml" swaggerapi/swagger-editor
+```
+Then it is accessible at [http://localhost](http://localhost)
