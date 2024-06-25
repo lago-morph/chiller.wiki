@@ -15,7 +15,7 @@ Note that this is a "toy" application.  We allow anyone to create a user and don
 - POST /user/create attempts to create the given user.  It is an error to try to create a user that already exists, or to use invalid formatting for the name.  If the create is successful, it will perform the authentication actions identical to POST /user/login, and will redirect to / (which will then redirect somewhere else).  If there is an error, GET /user with the error.
 - GET /user/logout will log out the current user by destroying the user session and redirect to GET /user
 
-## API
+## backend API
 Note, there is overlap between the routes on the website and the API paths.  These are NOT the same thing.  The API will not be accessible from the outside, only from inside the application runtime environment.  
 ### User
 - GET /user/login/{username}.  Will attempt to log in with the given credentials and return a user session token that embeds the user JSON object.  Initially, credentials are only a user name with alphabetic and numeric characters (no password)
@@ -42,7 +42,7 @@ flowchart LR
         POST/user/create
         GET/user/logout
     end
-    subgraph api
+    subgraph backend
         direction BT
         api-POST/movies/add/userID["POST/movies/add/{userID}"]:::apiClass
         api-GET/movies/list/userID["GET/movies/list/{userID}"]:::apiClass
