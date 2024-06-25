@@ -44,17 +44,17 @@ flowchart LR
     end
     subgraph backend
         direction BT
-        api-POST/movies/add/userID["POST/movies/add/{userID}"]:::apiClass
-        api-GET/movies/list/userID["GET/movies/list/{userID}"]:::apiClass
-        api-GET/user/login/username["GET/user/login/{username}"]:::apiClass
+        api-POST/movies/add/userid["POST/movies/add/{user_id}"]:::apiClass
+        api-GET/movies/list/userid["GET/movies/list/{user_id}"]:::apiClass
+        api-GET/user/login/username["GET/user/login/{user_name}"]:::apiClass
         api-POST/user/create[POST/user/create]:::apiClass
     end
     subgraph database
       db[(DB)]:::dbClass
     end
   end
-  GET/movielist -.-> api-GET/movies/list/userID
-  POST/movielist/add -.-> api-POST/movies/add/userID
+  GET/movielist -.-> api-GET/movies/list/userid
+  POST/movielist/add -.-> api-POST/movies/add/userid
   GET/user/login -.-> api-GET/user/login/username
   POST/user/create -.-> api-POST/user/create
   POST/user/create -.-> api-GET/user/login/username
@@ -68,8 +68,8 @@ flowchart LR
   GET/movielist -- not logged in --> GET/user
   GET/movielist --> POST/movielist/add --> GET/movielist
 
-api-POST/movies/add/userID -.-> db 
-        api-GET/movies/list/userID -.-> db
+api-POST/movies/add/userid -.-> db 
+        api-GET/movies/list/userid -.-> db
         api-GET/user/login/username -.-> db
         api-POST/user/create -.-> db
 
