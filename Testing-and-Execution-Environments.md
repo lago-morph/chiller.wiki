@@ -1,5 +1,7 @@
 # Types of testing and the environments required
 
+Each component should have a documented contract with each other component.
+
 Definitions
 - Artifact states
   - Source - textual (typically) specification of the artifact that must be further processed before it can be executed
