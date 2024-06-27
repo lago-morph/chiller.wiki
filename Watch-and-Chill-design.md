@@ -8,11 +8,11 @@ Note that this is a "toy" application.  We allow anyone to create a user and don
 
 ## Web site routes
 
-- GET / redirects to GET /movielist
-- GET /movielist will show the movie list of the logged in user.  If no user is logged in, will redirect to GET /user
-- GET /user displays a form for the user name and login (POST /user/login) and create (POST /user/create) buttons.
-- POST /user/login attempts to log in as the given user.  It is an error to try to log in as a user that does not exist, or with a username that is improperly formatted.  If the login is successful, set up the session information and redirect to / (which then redirects to the default place for logged in users).  If there is an error, GET /user with the error displayed.
-- POST /user/create attempts to create the given user.  It is an error to try to create a user that already exists, or to use invalid formatting for the name.  If the create is successful, it will perform the authentication actions identical to POST /user/login, and will redirect to / (which will then redirect somewhere else).  If there is an error, GET /user with the error.
+- GET / redirects to GET /movies/list
+- GET /movies/list will show the movie list of the logged in user.  If no user is logged in, will redirect to GET /user
+- GET /user/login displays a form for the user name and login (POST /user/login) and create (POST /user/create) buttons.
+- POST /user/login attempts to log in as the given user.  It is an error to try to log in as a user that does not exist, or with a username that is improperly formatted.  If the login is successful, set up the session information and redirect to / (which then redirects to the default place for logged in users).  If there is an error, GET /user/login with the error displayed.
+- POST /user/create attempts to create the given user.  It is an error to try to create a user that already exists, or to use invalid formatting for the name.  If the create is successful, it will perform the authentication actions identical to POST /user/login, and will redirect to / (which will then redirect somewhere else).  If there is an error, GET /user/login with the error.
 - GET /user/logout will log out the current user by destroying the user session and redirect to GET /user
 
 ## backend API
@@ -32,13 +32,13 @@ flowchart LR
   classDef ingressClass fill:#ffa
   subgraph cluster
     direction LR
-    ingress:::ingressClass --> GET/movielist
+    ingress:::ingressClass --> GET/movies/list
     subgraph frontend
         direction TB
-        GET/movielist
-        POST/movielist/add
-        GET/user
+        GET/movies/list
+        POST/movies/add
         GET/user/login
+        POST/user/login
         POST/user/create
         GET/user/logout
     end
@@ -53,20 +53,20 @@ flowchart LR
       db[(DB)]:::dbClass
     end
   end
-  GET/movielist -.-> api-GET/movies/list/userid
-  POST/movielist/add -.-> api-POST/movies/add/userid
+  GET/movies/list -.-> api-GET/movies/list/userid
+  POST/movies/add -.-> api-POST/movies/add/userid
   GET/user/login -.-> api-GET/user/login/username
   POST/user/create -.-> api-POST/user/create
   POST/user/create -.-> api-GET/user/login/username
-  GET/user -- login --> GET/user/login
-  GET/user -- create --> POST/user/create
-  GET/user/login -- ok --> GET/movielist
-  GET/user/login -- failed --> GET/user
-  POST/user/create-- ok --> GET/movielist
-  POST/user/create-- failed --> GET/user
-  GET/user/logout --> GET/user
-  GET/movielist -- not logged in --> GET/user
-  GET/movielist --> POST/movielist/add --> GET/movielist
+  GET/user/login -- login --> POST/user/login
+  GET/user/login -- create --> POST/user/create
+  POST/user/login -- ok --> GET/movies/list
+  POST/user/login -- failed --> GET/user/login
+  POST/user/create-- ok --> GET/movies/list
+  POST/user/create-- failed --> GET/user/login
+  GET/user/logout --> GET/user/login
+  GET/movies/list -- not logged in --> GET/user/login
+  GET/movies/list --> POST/movies/add --> GET/movies/list
 
 api-POST/movies/add/userid -.-> db 
         api-GET/movies/list/userid -.-> db
