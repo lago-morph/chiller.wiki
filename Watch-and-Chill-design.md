@@ -19,7 +19,7 @@ Note that this is a "toy" application.  We allow anyone to create a user and don
 Note, there is overlap between the routes on the website and the API paths.  These are NOT the same thing.  The API will not be accessible from the outside, only from inside the application runtime environment.  
 ### User
 - GET /user/login/{user_name}.  Will attempt to log in with the given credentials and return a user session token that embeds the user JSON object.  Initially, credentials are only a user name with alphabetic and numeric characters (no password)
-- POST /user/create will create login if the name is not already taken.  Input is JSON user document with name filled in.  Will return a JSON user object with user name and ID filled in.  Creating a user consists of providing a valid user name (alphabetic and numeric characters) 
+- POST /user/create will create login if the name is not already taken.  Input is JSON user document with name filled in.  Creating a user consists of providing a valid user name (alphabetic and numeric characters) 
 ### Movies
 - GET /movies/list/{user_id} - will show a list of a user's movies.
 - POST /movies/add/{user_id} - POST will add a movie to the given user's list.  Movie name can be string of any ASCII printable characters.  Note that movie names do not need to be unique (there is no separate movie table in the data store)
