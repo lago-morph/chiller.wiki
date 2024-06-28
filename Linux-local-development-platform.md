@@ -110,6 +110,8 @@ The chiller_frontend application is a copy of the Flask examples/tutorial direct
 
 Unit testing is performed by patching the calls to the chiller_sdk calls login_user, create_user, list_movies, and add_movie.
 
+The unit tests are modified versions of the tests defined in the Flask tutorial [section on testing](https://flask.palletsprojects.com/en/3.0.x/tutorial/tests/).
+
 ### Procedures
 Activate virtual environment
 ```
