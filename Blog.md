@@ -3,7 +3,7 @@ Current status:
 - backend services unit tested
 - SDK code integration tested with services
 - frontend code written and unit tested
-- documented [[development environment | wiki/Linux local development platform]]
+- documented [[development environment | Linux local development platform]]
 
 Have been working but not updating this page.  Copying stuff I've done from past entry.
 - [x] create and get running real unit tests for API layer 
