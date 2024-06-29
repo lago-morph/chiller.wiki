@@ -1,3 +1,16 @@
+## 2024-06-28
+Have been working but not updating this page.  Copying stuff I've done from past entry.
+- [x] create and get running real unit tests for API layer 
+  - lean on Flask [tutorial section on unit tests](https://flask.palletsprojects.com/en/3.0.x/tutorial/tests/)
+  - use local .ini files for data storage
+- Write real unit tests for SDK
+- [x] Create SDK integration tests that work with live API code (requires environment variable to specify API URL root)
+- [x] Document local development platform
+  - run in directory parallel to git working directory
+  - Do I want to try to use codespaces?
+  - Document the codegen process somewhere other than this blog
+
+
 ## 2024-06-24.02
 Added a flow diagram to the wiki page on application design.  Using [Mermaid](https://mermaid.js.org/syntax/flowchart.html), which is integrated into the GitHub wiki rendering software.
 
@@ -16,19 +29,10 @@ Goals for today:
     3. Ensure flask testing version ==0.8.1 in requirements.txt
     4. Ensure jsonschema < 4.18 (forced deprication of one of the methods)
     5. Found a bug in the code generation.  I used "UserID" as a parameter for the movies api calls.  In generating the code in the api controller, it changes that to "user_id".  In generating code for the test cases, it leaves it as "UserID" in one place, and changes it to "user_id" in another.
-- [ ] create and get running real unit tests for API layer 
-  - lean on Flask [tutorial section on unit tests](https://flask.palletsprojects.com/en/3.0.x/tutorial/tests/)
-  - use local .ini files for data storage
 - [x] Generate Python SDK from openapi spec and get into git repo
   - [x] Make sure SDK unit tests work (with nothing in them)
   - These just worked first time.  I guess the python code generator is maintained more than the python-flask one.
-- [ ] write real unit tests for SDK
-- [ ] Create SDK integration tests that work with live API code (requires environment variable to specify API URL root)
 - [x] Decide on and document repository directory structure
-- [ ] Document local development platform
-  - run in directory parallel to git working directory
-  - Do I want to try to use codespaces?
-  - Document the codegen process somewhere other than this blog
 
 ## 2024-06-24.01
 Some fun tools I want to investigate (all from the [OpenAPI Tools](https://openapi.tools/) site)
