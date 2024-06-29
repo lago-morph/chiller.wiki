@@ -3,7 +3,8 @@ Current status:
 - backend services unit tested
 - SDK code integration tested with services
 - frontend code written and unit tested
-- documented [[development environment | Linux local development platform]]
+- documented [[Linux local development platform | Linux local development platform]]
+- started working on defining artifacts and execution environments (currently in [[Testing and Execution Environments|Testing and Execution Environments]] - needs to be refactored)
 
 Have been working but not updating this page.  Copying stuff I've done from past entry.
 - [x] create and get running real unit tests for API layer 
