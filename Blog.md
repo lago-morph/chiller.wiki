@@ -1,3 +1,20 @@
+## 2024-06-29
+Brainstorming tasks and next steps
+- automated integration test for frontend (start with logic from SDK integration test)
+- come up with automated component intended to provide load from simulated users (integrates with frontend at http request level)
+- add separate database component (for now manage access secrets in very very insecure way)
+  - postgres or mysql docker container
+  - appropriate scripts for initializing db
+- document application in form of PPT presentation - intended to be start of tutorial/documentation for portfolio application
+- packaging for application (sdk, service, frontend)
+  - set up package creation procedure make sure versions are rational
+  - configure and set up github artifact repository
+- figure out procedure for executing already-written tests using github actions - don't tie it to repo events yet, just manually-triggered
+- figure out secrets management for DB (probably use github action variable)
+- figure out and test k8s deployment process
+  - generating various k8s configurations
+  - packaging as a helm chart and test with minikube
+
 ## 2024-06-28
 Current status:
 - backend services unit tested
