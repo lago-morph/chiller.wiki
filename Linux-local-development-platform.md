@@ -104,7 +104,11 @@ Initialize database (**venv active**)
 cd ~/chiller/api
 flask --app chiller_api init-db
 ```
-
+Create installable package
+```
+cd ~/chiller/api
+python3 -m build
+```
 ## Chiller_frontend unit test
 The chiller_frontend application is a copy of the Flask examples/tutorial directory then heavily modified.  It is a pure Flask app, no Connexion, and no dependence on the OpenAPI specification for routing as used by chiller_api (through Connexion).
 
