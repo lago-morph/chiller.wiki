@@ -1,3 +1,6 @@
+## 2024-06-30
+- Got frontend integration tests working.  Now service unit tests, sdk integration tests, and frontend unit and integration tests are all working.
+
 ## 2024-06-29
 Brainstorming tasks and next steps
 - automated integration test for frontend (start with logic from SDK integration test)
