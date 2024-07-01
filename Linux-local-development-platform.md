@@ -85,30 +85,45 @@ Since I have not messed with integration with a WSGI server (e.g., gunicorn), I 
 The chiller_api service uses the file api/instance/chiller_api.sqlite as the data store when running using either of the first two methods above.  When running under pytest, the database file is created in a temporary directory and then deleted for every test case (todo - figure out how to do this for at least every test class).  There is a procedure (see below) to re-initialize this database.  The init-db command is defined in the chiller_api/db/db.py file, and is registered as a flask command during the Flask/Connexion app creation process in chiller_api/__init__.py.
 
 ### Procedures
-Activate virtual environment
+#### Activate virtual environment
 ```
 . ~/run/chiller_api/.venv/bin/activate
 ```
-Set up dependencies (**venv active**)
+#### Set up dependencies (**venv active**)
 ```
 pip3 install -r ~/chiller/api/requirements.txt
 pip3 install -r ~/chiller/api/test-requirements.txt
 ```
-Run unit tests (**venv active**)
+#### Run unit tests (**venv active**)
 ```
 cd ~/chiller/api/chiller_api/test
 pytest > pytest.out
 ```
-Initialize database (**venv active**)
+#### Initialize database (**venv active**)
 ```
 cd ~/chiller/api
 flask --app chiller_api init-db
 ```
-Create installable package
+#### Create install package
 ```
 cd ~/chiller/api
 python3 -m build
 ```
+TODO - where to host?
+
+#### Test install package
+```
+cd ~/test
+python3 -m venv testpkg
+. testpkg/bin/activate
+pip install ~/chiller/api/dist/chiller_api-0.0.1-py2.py3-none-any.whl
+cd testpkg/lib/python3.12/site-packages/chiller_api/test
+pytest
+deactivate
+cd ~/test
+rm -rf testpkg
+```
+
 ## Chiller_frontend unit test
 The chiller_frontend application is a copy of the Flask examples/tutorial directory then heavily modified.  It is a pure Flask app, no Connexion, and no dependence on the OpenAPI specification for routing as used by chiller_api (through Connexion).
 
