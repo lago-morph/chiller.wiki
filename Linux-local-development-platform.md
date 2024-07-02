@@ -154,7 +154,7 @@ python3 -m build
 ```
 #### Test install package
 Note, we run both unit and integration tests here as part of the test
-First, repeat the section on getting the api server running from an install package above.
+First, repeat the (section)[https://github.com/lago-morph/chiller/wiki/Linux-local-development-platform#test-install-package-2] on getting the api server running from an install package below.
 ```
 cd ~/test
 python3 -m venv fe-run
@@ -225,7 +225,7 @@ pip install ~/chiller/sdk/dist/chiller_api_client-0.0.1-py2.py3-none-any.whl
 Extract and run the sdk integration test (in shell 2 with the run-sdk venv)
 ```
 tar -xzf ~/chiller/sdk/dist/chiller_api_client-0.0.1.tar.gz
-pytest chiller_api_client/integration_test
+CHILLER_HOST=127.0.0.1:5000 pytest chiller_api_client/integration_test
 ```
 Getting pytest to "pick up" the package install in the venv can be flaky.  Things that inconsistently work (or don't work) is doing a pip install pytest in the venv after the package is installed, then deactivate, then activate the environment again.  I haven't figured out a reproducible sequence yet for this.
 
