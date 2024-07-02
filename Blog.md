@@ -1,5 +1,10 @@
+## 2024-07-02
+- Figured out how to run PostgreSQL in a container, generate a secret password, etc.
+- Started to modify the chiller_api component to use PostgreSQL instead of SQLite3.  Got schema modified, modified the SQL queries.  Still need to get the database connections working and adding/dropping temporary database instances during unit testing.  No testing done yet.
+
 ## 2024-07-01
 - Created python packages and tested them for chiller_api, chiller_api_client, and chiller_frontend.  Updated the dev env wiki page to document how they are created and how to test the package installs properly.
+- Created a basic GitHub action which packages all three components and uploads them to temporary storage (have to go into the github action run record and get the zip file).
 
 ## 2024-06-30
 - Got frontend integration tests working.  Now service unit tests, sdk integration tests, and frontend unit and integration tests are all working.
