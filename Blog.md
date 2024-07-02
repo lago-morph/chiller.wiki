@@ -1,5 +1,5 @@
 ## 2024-07-01
-- Created python package for chiller_api.  Updated the dev env wiki page to document how it is created and how to test the package installs properly (at least from a unit test standpoint)
+- Created python packages and tested them for chiller_api, chiller_api_client, and chiller_frontend.  Updated the dev env wiki page to document how they are created and how to test the package installs properly.
 
 ## 2024-06-30
 - Got frontend integration tests working.  Now service unit tests, sdk integration tests, and frontend unit and integration tests are all working.
