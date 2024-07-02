@@ -6,7 +6,7 @@
 
 ## 2024-06-29
 Brainstorming tasks and next steps
-- automated integration test for frontend (start with logic from SDK integration test)
+- [x] automated integration test for frontend (start with logic from SDK integration test)
 - come up with automated component intended to provide load from simulated users (integrates with frontend at http request level)
   - Some tool possibilities - [JMeter](https://jmeter.apache.org/) (resource-heavy Java tool with lots of features), [Taurus](https://gettaurus.org/) tests defined using yaml, [k6](https://k6.io/) uses JavaScript for test definition, [Locust](https://locust.io/) which uses python to define test scripts - "known for its simplicity", Wrk uses Lua, command-line focused, vegeta uses Go, command-line focus, [Selenium](https://www.selenium.dev/) 
   - [Here is a nice list with good pros/cons](https://www.loadview-testing.com/blog/best-open-source-load-testing-tools/)
@@ -15,8 +15,8 @@ Brainstorming tasks and next steps
   - appropriate scripts for initializing db
 - document application in form of PPT presentation - intended to be start of tutorial/documentation for portfolio application
 - packaging for application (sdk, service, frontend)
-  - set up package creation procedure make sure versions are rational
-  - configure and set up github artifact repository
+  - [x] set up package creation procedure make sure versions are rational
+  - set up way of hosting packages once built (e.g., github pages)
 - figure out procedure for executing already-written tests using github actions - don't tie it to repo events yet, just manually-triggered
 - figure out secrets management for DB (probably use github action variable)
 - figure out and test k8s deployment process
