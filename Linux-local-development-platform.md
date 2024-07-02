@@ -85,6 +85,7 @@ export PGPASSWORD=`openssl rand -hex 24`
 docker run --rm --name chiller-postgres -e POSTGRES_PASSWORD=$PGPASSWORD -v $PWD/pgdata:/var/lib/postgresql/data -d -p 5432:5432 postgres:16.3-alpine
 psql -h localhost -U postgres -d postgres
 ```
+If `psql` is not found, on ubuntu fix that with `sudo apt install postgresql-client`.
 When done, remember to remove the pgdata directory if just doing testing.  If you want to connect to an existing database, don't pass in the POSTGRES_PASSWORD argument (but remember to save the value generated when the database being used was first created).
 
 ## Chiller_api unit test
