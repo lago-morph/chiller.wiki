@@ -8,7 +8,7 @@
 Brainstorming tasks and next steps
 - automated integration test for frontend (start with logic from SDK integration test)
 - come up with automated component intended to provide load from simulated users (integrates with frontend at http request level)
-  - Some tool possibilities - [JMeter](https://jmeter.apache.org/) (resource-heavy Java tool with lots of features), [Taurus](https://gettaurus.org/) tests defined using yaml, [k6](https://k6.io/) uses JavaScript for test definition, [Locust](https://locust.io/) which uses python to define test scripts - "known for its simplicity", Wrk uses Lua, command-line focused, vegeta uses Go, command-line focus 
+  - Some tool possibilities - [JMeter](https://jmeter.apache.org/) (resource-heavy Java tool with lots of features), [Taurus](https://gettaurus.org/) tests defined using yaml, [k6](https://k6.io/) uses JavaScript for test definition, [Locust](https://locust.io/) which uses python to define test scripts - "known for its simplicity", Wrk uses Lua, command-line focused, vegeta uses Go, command-line focus, [Selenium](https://www.selenium.dev/) 
   - [Here is a nice list with good pros/cons](https://www.loadview-testing.com/blog/best-open-source-load-testing-tools/)
 - add separate database component (for now manage access secrets in very very insecure way)
   - postgres or mysql docker container
