@@ -72,7 +72,7 @@ There are two integration test environments
 - chiller_sdk - integration between generated SDK and chiller_api
 - chiller_frontend - test of front end with live api back-end.  Both scripted with pytest and accessible via browser
 
-These will be expanded later when a separate database component is added
+There is a single dockerized test environment.
 
 ## Database
 The database is postgresql.  It runs in a docker container.
@@ -291,3 +291,41 @@ export CHILLER_HOST=127.0.0.1:8111
 gunicorn -w 4 --bind 127.0.0.1:8222 'chiller_frontend:create_app()'
 ```
 The application will be available at http://127.0.0.1:8222/
+
+## Chiller docker integration testing
+We can test all three components in docker images.
+Note, for this to work the .dockerignore files have to be edited to remove the "dist" directories under each component.
+First, ensure that the latest version of the install packages have been built.
+
+Then build each of the docker images.
+api
+```
+cd ~/chiller/api
+docker build -t chiller_api .
+```
+frontend
+```
+cd ~/chiller/frontend
+docker build -t chiller_frontend .
+```
+Create the network
+```
+docker network create chiller-net
+```
+Start the containers
+```
+# make sure that pgdata does NOT exist already!
+sudo rm -rf pgdata ~/pgpass
+mkdir pgdata
+openssl rand -hex 24 > ~/pgpass
+export PGPASSWORD=`cat ~/pgpass`
+
+# we expose port 5432 to allow use of psql from the host
+docker run --rm --name chiller-postgres -e POSTGRES_PASSWORD=$PGPASSWORD -e POSTGRES_DB=chiller -v $PWD/pgdata:/var/lib/postgresql/data -d -p 5432:5432 --network chiller-net postgres:16.3-alpine
+
+# we do not need to expose any ports locally for the api services - we can add "-p 8080:8080" if we want to diagnose with curl from the local host
+docker run --rm --name chiller-api -e CHILLER_DB_PASSWORD=`cat ~/pgpass` -e CHILLER_DB_HOST=chiller-postgres --network chiller-net -d chiller_api
+
+# we expose port 8222 locally to view from a web browser (or curl)
+docker run --rm --name chiller-frontend -e CHILLER_HOST=chiller-api:8080 --network chiller-net -p 8222:80 -d chiller_frontend
+```
