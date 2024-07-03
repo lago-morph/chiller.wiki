@@ -82,7 +82,7 @@ This will create a user postgres and a database postgres when run when pgdata is
 ```
 mkdir pgdata
 export PGPASSWORD=`openssl rand -hex 24`
-docker run --rm --name chiller-postgres -e POSTGRES_PASSWORD=$PGPASSWORD -v $PWD/pgdata:/var/lib/postgresql/data -d -p 5432:5432 postgres:16.3-alpine
+docker run --rm --name chiller-postgres -e POSTGRES_PASSWORD=$PGPASSWORD -e POSTGRES_DB=chiller -v $PWD/pgdata:/var/lib/postgresql/data -d -p 5432:5432 postgres:16.3-alpine
 psql -h localhost -U postgres -d postgres
 ```
 If `psql` is not found, on ubuntu fix that with `sudo apt install postgresql-client`.
