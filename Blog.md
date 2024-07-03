@@ -4,6 +4,7 @@
 - Got database working
 - Got docker container for chiller_api working
 - Docker container for chiller_frontend works if I pass a CHILLER_HOST value that is numeric, e.g., CHILLER_HOST=172.19.0.3:8080.  But if I use a docker container name, it doesn't work.  So  CHILLER_HOST='chiller-api:8080' doesn't work.  If I exec into the running chiller-frontend container, I can do things like `curl chiller-api:8080/movies/list/1` and I get the expected response.  Bizarre.  This works:  curl $CHILLER_HOST/movies/list/1.  echo $CHILLER_HOST gives chiller-api:8080.  This behavior happens with both flask dev server and gunicorn.  It is something in the chiller_api_client processing somewhere.
+- Idea before going to bed - listen on port 80 in the chiller_api service, and give a hostname without a port in the CHILLER_HOST variable.  Maybe it won't be an issue to look up the host if it doesn't have the port glommed on to the end of it.
 
 
 ## 2024-07-01
