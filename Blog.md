@@ -3,7 +3,8 @@
 - Started to modify the chiller_api component to use PostgreSQL instead of SQLite3.  Got schema modified, modified the SQL queries.  Still need to get the database connections working and adding/dropping temporary database instances during unit testing.  No testing done yet.
 - Got database working
 - Got docker container for chiller_api working
-- Docker container for chiller_frontend works if I pass a CHILLER_HOST value that is numeric, e.g., CHILLER_HOST=172.19.0.3:8080.  But if I use a docker container name, it doesn't work.  So  CHILLER_HOST='chiller-api:8080' doesn't work.  If I exec into the running chiller-frontend container, I can do things like `curl chiller-api:8080/movies/list/1` and I get the expected response.  Bizarre.
+- Docker container for chiller_frontend works if I pass a CHILLER_HOST value that is numeric, e.g., CHILLER_HOST=172.19.0.3:8080.  But if I use a docker container name, it doesn't work.  So  CHILLER_HOST='chiller-api:8080' doesn't work.  If I exec into the running chiller-frontend container, I can do things like `curl chiller-api:8080/movies/list/1` and I get the expected response.  Bizarre.  This works:  curl $CHILLER_HOST/movies/list/1.  echo $CHILLER_HOST gives chiller-api:8080.  This behavior happens with both flask dev server and gunicorn.  It is something in the chiller_api_client processing somewhere.
+
 
 ## 2024-07-01
 - Created python packages and tested them for chiller_api, chiller_api_client, and chiller_frontend.  Updated the dev env wiki page to document how they are created and how to test the package installs properly.
