@@ -330,9 +330,9 @@ export CHILLER_DB_PASSWORD=`cat ~/pgpass`
 flask --app chiller_api init-db
 deactivate
 
-# we do not need to expose any ports locally for the api services - we can add "-p 8080:8080" if we want to diagnose with curl from the local host
+# we do not need to expose any ports locally for the api services - we can add "-p 8080:80" if we want to diagnose with curl from the local host
 docker run --rm --name chiller-api -e CHILLER_DB_PASSWORD=`cat ~/pgpass` -e CHILLER_DB_HOST=chiller-postgres --network chiller-net -d chiller_api
 
 # we expose port 8222 locally to view from a web browser (or curl)
-docker run --rm --name chiller-frontend -e CHILLER_HOST=chiller-api:8080 --network chiller-net -p 8222:80 -d chiller_frontend
+docker run --rm --name chiller-frontend -e CHILLER_HOST=chiller-api --network chiller-net -p 8222:80 -d chiller_frontend
 ```
