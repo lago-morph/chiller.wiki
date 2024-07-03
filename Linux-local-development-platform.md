@@ -70,7 +70,7 @@ The chiller_sdk is not unit tested because all code is generated.
 
 There are two integration test environments
 - chiller_sdk - integration between generated SDK and chiller_api
-- chiller_frontend - test of front end with live api back-end
+- chiller_frontend - test of front end with live api back-end.  Both scripted with pytest and accessible via browser
 
 These will be expanded later when a separate database component is added
 
@@ -230,12 +230,13 @@ Get api server running (shell 1)
 cd ~/test
 python3 -m venv run-api
 . run-api/bin/activate
+pip install gunicorn
 pip install ~/chiller/api/dist/chiller_api-0.0.1-py2.py3-none-any.whl
 export CHILLER_DB_PASSWORD=`cat ~/pgpass`
 flask --app chiller_api init-db
-flask --app chiller_api run
+gunicorn -w 4 'chiller_api:create_app()'
 ```
-Note the output from the flask run command.  It should say it is being served on 127.0.0.1:5000.
+Note the output from the gunicorn command.  It should say it is being served on 127.0.0.1:8000.
 Install chiller_api_client (shell 2)
 ```
 cd ~/test
@@ -246,22 +247,47 @@ pip install ~/chiller/sdk/dist/chiller_api_client-0.0.1-py2.py3-none-any.whl
 Extract and run the sdk integration test (in shell 2 with the run-sdk venv)
 ```
 tar -xzf ~/chiller/sdk/dist/chiller_api_client-0.0.1.tar.gz
-CHILLER_HOST=127.0.0.1:5000 pytest chiller_api_client/integration_test
+CHILLER_HOST=127.0.0.1:8000 pytest chiller_api_client/integration_test
 ```
 Getting pytest to "pick up" the package install in the venv can be flaky.  Things that inconsistently work (or don't work) is doing a pip install pytest in the venv after the package is installed, then deactivate, then activate the environment again.  I haven't figured out a reproducible sequence yet for this.
 
 ## Chiller_frontend integration test
 
+### Run integration test using pytest and scripted interactions
 First, get postgres container running.
 
 Get api server running.  See procedures under the SDK integration test above.
 
-Note the output from the flask run command.  It should say it is being served on 127.0.0.1:5000.
+Note the output from the gunicorn command.  It should say it is being served on 127.0.0.1:8000.
 
 Set up venv as would do for the chiller_frontend unit tests.
 
 Then (with venv from chiller_frontend unit tests):
 ```
-CHILLER_HOST=127.0.0.1:5000 pytest ~/chiller/chiller_frontend/integration_tests
+CHILLER_HOST=127.0.0.1:8000 pytest ~/chiller/chiller_frontend/integration_tests
 ```
+### Run application accessible from local browser
+To run so that it is accessible via a web browser (assuming the package test venvs have been set up and have the packages installed)
 
+Shell 1:
+```
+# make sure that pgdata does NOT exist already!
+mkdir pgdata
+openssl rand -hex 24 > ~/pgpass
+export PGPASSWORD=`cat ~/pgpass`
+docker run --rm --name chiller-postgres -e POSTGRES_PASSWORD=$PGPASSWORD -e POSTGRES_DB=chiller -v $PWD/pgdata:/var/lib/postgresql/data -d -p 5432:5432 postgres:16.3-alpine
+```
+Shell 2:
+```
+. test/api-run/bin/activate
+export CHILLER_DB_PASSWORD=`cat ~/pgpass`
+flask --app chiller_api init-db
+gunicorn -w 4 --bind 127.0.0.1:8111 'chiller_api:create_app()'
+```
+Shell 3
+```
+. test/fe-run/bin/activate
+export CHILLER_HOST=127.0.0.1:8111
+gunicorn -w 4 --bind 127.0.0.1:8222 'chiller_frontend:create_app()'
+```
+The application will be available at http://127.0.0.1:8222/
