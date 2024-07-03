@@ -323,6 +323,13 @@ export PGPASSWORD=`cat ~/pgpass`
 # we expose port 5432 to allow use of psql from the host
 docker run --rm --name chiller-postgres -e POSTGRES_PASSWORD=$PGPASSWORD -e POSTGRES_DB=chiller -v $PWD/pgdata:/var/lib/postgresql/data -d -p 5432:5432 --network chiller-net postgres:16.3-alpine
 
+# initialize the database (will move this into an option in chiller_api container later)
+# this assumes that this venv was used to test the most recent package install so it has the chiller_api package
+. ~/test/api-run/bin/activate
+export CHILLER_DB_PASSWORD=`cat ~/pgpass`
+flask --app chiller_api init-db
+deactivate
+
 # we do not need to expose any ports locally for the api services - we can add "-p 8080:8080" if we want to diagnose with curl from the local host
 docker run --rm --name chiller-api -e CHILLER_DB_PASSWORD=`cat ~/pgpass` -e CHILLER_DB_HOST=chiller-postgres --network chiller-net -d chiller_api
 
