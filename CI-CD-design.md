@@ -247,11 +247,13 @@ on approve pull request into release branch
 - Add tags for containers uploaded to ghcr to the same tag names as using in github
 - PLACEHOLDER publish helm charts with same tags as used for containers
 - PLACEHOLDER publish terraform scripts with same tags as used for containers
-## Create system test environment (reusable)
+## Create runtime environment (reusable)
+- Create environment based on terraform script specified
+- Run tests associated with script
 ## Run deployment test
 on manual activation
 on create pull request into main
-- Create system test environment with terraform
+- Create runtime environment (system test)
 - Deploy release version of system using helm chart
 - Run automated system test scripts
 - On failure, create issue
