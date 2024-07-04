@@ -1,3 +1,9 @@
+## 2024-07-04
+Thinking about how to do CI/CD with actions.  One way as I mentioned below is to have multiple repositories.  The other way is to do it through push/pull-request actions with a path attribute.  Or releases with a branch with wildcard + release.  In the end, here is what I want to happen.
+- When anything in the chiller_api branch is changed, run unit and integration tests on chiller_api.  This also takes care of changes to chiller_api/db/schema.sql as we will test that works as part of the integration test.
+- When anything in chiller_sdk or chiller_frontend is changed, run unit and integration tests on chiller_frontend.  This should happen after any workflows triggered by the previous condition.
+- Only allow chiller-api.yaml changes to come into main with an approved pull request, no push.  This allows the manual process of incorporating the changes (via code gen into a branch then merge to pick up changes) for chiller_sdk and chiller_api.
+
 ## 2024-07-03
 - Fixed the bug with using chiller-api:8080 as the CHILLER_HOST.  Turns out that if there is a port at the end, the generated sdk code won't properly resolve the hostname.  Fixed by using port 80 for the chiller_api service.
 - Got a single browser test running with Selenium.  It is in the browser_tests directory in chiller_frontend.
