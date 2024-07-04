@@ -1,3 +1,15 @@
+## 2024-07-03
+- Fixed the bug with using chiller-api:8080 as the CHILLER_HOST.  Turns out that if there is a port at the end, the generated sdk code won't properly resolve the hostname.  Fixed by using port 80 for the chiller_api service.
+- Got a single browser test running with Selenium.  It is in the browser_tests directory in chiller_frontend.
+- Figured out how I'm going to handle releases and such.  Will use feature branches, release version target branches, pull requests into main. 
+ Will create several new repositories
+  - chiller-api-def - for the OpenAPI 3 spec file for the api
+  - chiller-sdk-python - for the sdk files.  Move the sdk integration tests into chiller-api-python
+  - chiller-api-python - python implementation of the api services
+  - chiller-frontend-python - front-end implemented in python
+  - chiller-helm - helm chart for chiller deployment - automated deployment testing on k8s on minikube and on cloud service
+  - chiller-deploy - terraform development, used by helm testing, home for input files defining a deployment used to customize helm chart generation, manually triggered GH actions for pushing to cloud
+
 ## 2024-07-02
 - Figured out how to run PostgreSQL in a container, generate a secret password, etc.
 - Started to modify the chiller_api component to use PostgreSQL instead of SQLite3.  Got schema modified, modified the SQL queries.  Still need to get the database connections working and adding/dropping temporary database instances during unit testing.  No testing done yet.
