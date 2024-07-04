@@ -2,7 +2,7 @@
 - Fixed the bug with using chiller-api:8080 as the CHILLER_HOST.  Turns out that if there is a port at the end, the generated sdk code won't properly resolve the hostname.  Fixed by using port 80 for the chiller_api service.
 - Got a single browser test running with Selenium.  It is in the browser_tests directory in chiller_frontend.
 - Figured out how I'm going to handle releases and such.  Will use feature branches, release version target branches, pull requests into main. 
- Will create several new repositories
+ Will create several new repositories, one for each package to make automating the unit and integration tests a lot easier.
   - chiller-api-def - for the OpenAPI 3 spec file for the api
   - chiller-sdk-python - for the sdk files.  Move the sdk integration tests into chiller-api-python
   - chiller-api-python - python implementation of the api services
