@@ -30,6 +30,68 @@
 
 UpdateLayoutConfig($c4ShapeInRow="5", $c4BoundaryInRow="3")
 ```
+
+```mermaid
+flowchart LR
+  classDef apiClass fill:#bfb
+  classDef dbClass fill:#8df
+  classDef userClass fill:#fcc
+  classDef ingressClass fill:#ffa
+  subgraph devpc["Developer PC"]
+    subgraph vmware["VMWare Workstation Pro"]
+      subgraph ubuntu["Ubuntu 24.04 LTS"]
+        direction LR
+        db[(DB)]:::dbClass
+        subgraph docker["Docker"]
+          pgcontainer["PostgreSQL container"]
+        end
+    ingress:::ingressClass --> GET/movies/list
+    subgraph frontend
+        direction TB
+        GET/movies/list
+        POST/movies/add
+        GET/user/login
+        POST/user/login
+        POST/user/create
+        GET/user/logout
+    end
+end
+end
+    subgraph backend
+        direction BT
+        api-POST/movies/add/userid["POST/movies/add/{user_id}"]:::apiClass
+        api-GET/movies/list/userid["GET/movies/list/{user_id}"]:::apiClass
+        api-GET/user/login/username["GET/user/login/{user_name}"]:::apiClass
+        api-POST/user/create[POST/user/create]:::apiClass
+    end
+  end
+  GET/movies/list -.-> api-GET/movies/list/userid
+  POST/movies/add -.-> api-POST/movies/add/userid
+  GET/user/login -.-> api-GET/user/login/username
+  POST/user/create -.-> api-POST/user/create
+  POST/user/create -.-> api-GET/user/login/username
+  GET/user/login -- login --> POST/user/login
+  GET/user/login -- create --> POST/user/create
+  POST/user/login -- ok --> GET/movies/list
+  POST/user/login -- failed --> GET/user/login
+  POST/user/create-- ok --> GET/movies/list
+  POST/user/create-- failed --> GET/user/login
+  GET/user/logout --> GET/user/login
+  GET/movies/list -- not logged in --> GET/user/login
+  GET/movies/list --> POST/movies/add --> GET/movies/list
+
+api-POST/movies/add/userid -.-> db 
+        api-GET/movies/list/userid -.-> db
+        api-GET/user/login/username -.-> db
+        api-POST/user/create -.-> db
+
+
+
+  user((user)):::userClass --> ingress
+```
+
+
+
 # Chiller API integration test
 ```mermaid
     C4Deployment
