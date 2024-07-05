@@ -7,18 +7,18 @@
 
     Deployment_Node(comp, "Developer's computer", "Microsoft Windows or Apple macOS"){
         Deployment_Node(vmware, "VMWare Workstation", "VMWare") {
-           Deployment_Node(ubuntu, "Ubuntu 22.04 LTS"){
+           Deployment_Node(ubuntu, "Ubuntu 24.04 LTS"){
               Deployment_Node(shell1, "Shell", "bash") {
-                 Deployment_Node(python3, "Python3 interpreter") {
-                    Component(pytest, "Test runner", "pytest")
+                 Deployment_Node(python3, "Python3 interpreter", "pytest") {
+                    Component(pytest, "pytest test runner", "python")
                     Component(capi_unit, "test directory", "python", "unit test cases")
                     Component(chiller_api, "Chiller API", "python", "code under test")
                  }
               }
               Deployment_Node(docker, "Docker"){
-                 Container(pgcontainer, "Chiller DB", "Docker container", "PostgreSQL")
+                 Container(pgcontainer, "chiller-postgres", "Docker container", "postgres:16.3-alpine")
               }
-              ContainerDb(pgfile, "Postgres files", "local filesystem", "Mount in docker container")
+              ContainerDb(pgfile, "Postgres volume mount", "filesystem", "/tmp/pgfile")
            }
         }
    }
@@ -37,23 +37,23 @@ UpdateLayoutConfig($c4ShapeInRow="5", $c4BoundaryInRow="3")
 
     Deployment_Node(comp, "Developer's computer", "Microsoft Windows or Apple macOS"){
         Deployment_Node(vmware, "VMWare Workstation", "VMWare") {
-           Deployment_Node(ubuntu, "Ubuntu 22.04 LTS"){
-              Deployment_Node(shell2, "Shell 2", "bash") {
-                 Deployment_Node(python3, "Python3 interpreter") {
-                    Component(pytest, "Test runner", "pytest")
-                    Component(csdk_int, "integration_test directory", "python", "integration test cases")
-                    Component(chiller_sdk, "Chiller SDK", "python", "generated code")
-                 }
-              }
+           Deployment_Node(ubuntu, "Ubuntu 24.04 LTS"){
               Deployment_Node(shell1, "Shell 1", "bash") {
                  Deployment_Node(flask1, "Development server", "Flask") {
                     Component(chiller_api, "Chiller API", "python", "code under test")
                  }
               }
               Deployment_Node(docker, "Docker"){
-                 Container(pgcontainer, "Chiller DB", "Docker container", "PostgreSQL")
+                 Container(pgcontainer, "chiller-postgres", "Docker container", "postgres:16.3-alpine")
               }
-              ContainerDb(pgfile, "Postgres files", "local filesystem", "Mount in docker container")
+              ContainerDb(pgfile, "Postgres volume mount", "filesystem", "/tmp/pgfile")
+              Deployment_Node(shell2, "Shell 2", "bash") {
+                 Deployment_Node(python3, "Python3 interpreter", "pytest") {
+                    Component(pytest, "pytest test runner", "python")
+                    Component(csdk_int, "integration_test directory", "python", "integration test cases")
+                    Component(chiller_sdk, "Chiller SDK", "python", "generated code")
+                 }
+              }
            }
         }
    }
