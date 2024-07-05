@@ -1,24 +1,26 @@
-
 # Overview
 When working on a project, there are several branches:
-main - protected branch, corresponds to most recent release of code.  Can only be modified by github release process and CD(eployment) process
-release-a.b.c - branch for the projected upcoming release, must go through pull request and CI/CD(elivery) process for code to be merged
-feature releases - anything not named main or release-* - ephemeral, deleted after merging
+- main - protected branch for code deployed to production.  Can only be modified by pull requests and their associated github actions.
+- release-a.b.c - protected branch for the projected upcoming release.  Can only be modified with pull request which triggers CI/CD(elivery) process for code to be merged
+- feature releases - anything not named main or release-* - ephemeral, deleted after merging
 
-any push or pull request into a release-a.b.c triggers the CI/CD cycle
-a merge from a release branch into the main branch must be accompanied by a github release, and main must then be tagged with the release version
-If there are multiple concurrent releases being worked on, then it is a good idea for a "later" release to merge in changes from main as the earlier releases come out
+Any pull request into a release-a.b.c triggers the CI/CD(elivery) cycle.  Any pull request into main must come from a release-* branch and will trigger the CI/CD(elivery) cycle.
 
-A github draft release creates a system test environment based on the release branch.  Somehow need to get this automatically updated as code merged into release branch.
-A github final release automatically deploys into production.
+The overall system consists of the following components:
+- Back-end api services
+- Front end user interface
+- Helm chart for deploying application
+  - parameterized for system test-new, system test-upgrade, load test, production-new, and production-upgrade
+- Terraform scripts for creating environments
+  - parameterized for system test, load test, and production
 
+Each component must define automated tests for testing the component.  These automated tests might include test scripts, test data, for the load test additional software and/or helm charts for simulating load, for production upgrade an automated process for monitoring the upgrade and metrics for determining if an upgrade is successful or needs to be immediately rolled back.
 
 # Example
-We start by creating branch release-1.0.0 from main.  We update the readme and some other files, and commit it as a starting point for development.
+We start by creating branch release-1.0.0 from main.  We update the readme and some other files, and commit it as a starting point for development.  We actually do this by creating a feature release, a pull request, and approve the pull request.  That will trigger builds for containers, helm charts, and terraform scripts that come from main, which will be available now if we want to trigger deployment or system test environments in our release branch.  Those on-demand system test and deployment test features will only be available after the first pull request is approved into the release branch.
 
 ## Development commences
 Two different developers are working on features for this release.  Then branch off the release branch, and start making changes
-
 
 ```mermaid
 ---
