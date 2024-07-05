@@ -52,7 +52,7 @@ flowchart LR
         subgraph shell1["Shell 1"]
           subgraph python1["pytest"]
               pytest["runner"] -- find test cases --> capi_unit["`integration_test directory
-                                                                               test cases`"] -- directly call --> chiller_sdk["`Chiller SDK 
+                                                                               test cases`"] --> chiller_sdk["`Chiller SDK 
                                                                                                                                   generated code`"]
           end
         end
@@ -85,7 +85,8 @@ flowchart LR
         subgraph shell1["Shell"]
           subgraph python1["pytest"]
               pytest["runner"] -- find test cases --> frontend_int["`tests directory
-                                                                     unit test cases`"] -- directly call --> chiller_fe["Chiller frontend"] 
+                                                                     unit test cases`"] --> chiller_fe["`Chiller frontend
+                                                                                                code under test`"] 
               chiller_fe --> mt_sdk["`mock Chiller SDK
                                      monkey-patched`"]
           end
@@ -115,16 +116,17 @@ flowchart LR
         end
         subgraph shell1["Shell 1"]
           subgraph python1["pytest"]
-              pytest["runner"] -- find test cases --> frontend_int["`integration_tests directory
-                                                                     test cases`"] -- directly call --> chiller_fe["Chiller frontend"] --> 
-                                                                                                                     chiller_sdk["`Chiller SDK 
-                                                                                                                                  generated code`"]
+              pytest["runner"] -- find test cases --> 
+                           frontend_int["`integration_tests directory
+                                                      test cases`"] --> chiller_fe["`Chiller frontend
+                                                                                      code under test`"] --> 
+                                                                                                   chiller_sdk["`Chiller SDK 
+                                                                                                                  generated code`"]
           end
         end
         subgraph shell2["Shell 2"]
           subgraph flask["flask dev server"]
-              chiller_api["`chiller_api 
-                     code under test`"]
+              chiller_api["chiller_api"]
           end
         end
       end
@@ -156,7 +158,7 @@ flowchart LR
         subgraph shell1["Shell 1"]
           subgraph python1["pytest"]
               pytest["runner"] -- find test cases --> frontend_br["`browser_tests directory
-                                                                     selenium test cases`"] ---> chrome["chromium driver"]
+                                                                     selenium test cases`"] --> chrome["chromium driver"]
           end
         end
         subgraph shell2["Shell 2"]
@@ -168,8 +170,7 @@ flowchart LR
         end
         subgraph shell3["Shell 3"]
           subgraph flask_api["flask dev server"]
-              chiller_api["`chiller_api 
-                     code under test`"]
+              chiller_api["chiller_api"]
           end
         end
       end
