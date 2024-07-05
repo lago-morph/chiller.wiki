@@ -1,3 +1,6 @@
+## 2024-07-05
+
+
 ## 2024-07-04
 Thinking about how to do CI/CD with actions.  One way as I mentioned below is to have multiple repositories.  The other way is to do it through push/pull-request actions with a path attribute.  Or releases with a branch with wildcard + release.  In the end, here is what I want to happen.
 - When anything in the chiller_api branch is changed, run unit and integration tests on chiller_api.  This also takes care of changes to chiller_api/db/schema.sql as we will test that works as part of the integration test.
@@ -25,6 +28,10 @@ What is CI/CD in my project?
   - Integration testing of deployment script is ??
 - CD(elivery) is doing packaging and deployment testing of containers, python packages, helm charts, and documentation
 - CD(eployment) is doing deployments into system test environment (automatically) and into production (when release is finalized)
+
+This is the draft of the actual process, which is in the Wiki under CI/CD design.  Also did initial design of the github actions there.
+
+- Also created deployment diagrams to augment instructions in the local linux dev environment page in the wiki.
 
 ## 2024-07-03
 - Fixed the bug with using chiller-api:8080 as the CHILLER_HOST.  Turns out that if there is a port at the end, the generated sdk code won't properly resolve the hostname.  Fixed by using port 80 for the chiller_api service.
