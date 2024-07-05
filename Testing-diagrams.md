@@ -1,0 +1,60 @@
+# Chiller API unit test
+```mermaid
+    C4Deployment
+    title Deployment diagram for development environment
+
+    
+
+    Deployment_Node(comp, "Developer's computer", "Microsoft Windows or Apple macOS"){
+        Deployment_Node(vmware, "VMWare Workstation", "VMWare") {
+           Deployment_Node(ubuntu, "Ubuntu 22.04 LTS"){
+              Deployment_Node(docker, "Docker"){
+                 Container(pgcontainer, "Chiller DB", "Docker container", "PostgreSQL")
+              }
+              ContainerDb(pgfile, "Postgres files", "local filesystem", "Mount in docker container")
+              Deployment_Node(shell1, "Shell", "bash", "user session") {
+                 Container(pytest, "Unit test run", "pytest", "run unit tests")
+                 Container(chiller_api, "Chiller API", "python", "code under test")
+              }
+           }
+        }
+   }
+   Rel(pgcontainer, pgfile, "Reads from and writes to", "Docker volume")
+   Rel(pytest, chiller_api, "execute tests")
+   Rel(chiller_api, pgcontainer, "SQL", "TCP 5432")
+   UpdateRelStyle(pgcontainer, pgfile, $offsetY="-40", $offsetX="5")
+
+
+```
+# Chiller API integration test
+```mermaid
+    C4Deployment
+    title Deployment diagram Chiller API integration test
+
+    Deployment_Node(comp, "Developer's computer", "Microsoft Windows or Apple macOS"){
+        Deployment_Node(vmware, "VMWare Workstation", "VMWare") {
+           Deployment_Node(ubuntu, "Ubuntu 22.04 LTS"){
+              Deployment_Node(docker, "Docker"){
+                 Container(pgcontainer, "Chiller DB", "Docker container", "PostgreSQL")
+              }
+              ContainerDb(pgfile, "Postgres files", "local filesystem", "Mount in docker container")
+              Deployment_Node(shell1, "Shell 1", "bash") {
+                 Deployment_Node(flask1, "Development server", "Flask") {
+                    Container(chiller_api, "Chiller API", "python", "code under test")
+                 }
+              }
+              Deployment_Node(shell2, "Shell 2", "bash") {
+                 Container(pytest, "Integration test run", "pytest", "run integration tests")
+                 Container(chiller_sdk, "Chiller SDK", "python", "generated code")
+              }
+           }
+        }
+   }
+   Rel(pgcontainer, pgfile, "Reads from and writes to", "Docker volume")
+   Rel(pytest, chiller_sdk, "execute tests")
+   Rel(chiller_sdk, chiller_api, "API Call", "HTTP")
+   Rel(chiller_api, pgcontainer, "SQL", "TCP 5432")
+   UpdateRelStyle(pgcontainer, pgfile, $offsetY="-40", $offsetX="5")
+
+
+```
