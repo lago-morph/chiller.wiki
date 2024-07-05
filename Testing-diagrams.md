@@ -16,9 +16,9 @@ flowchart LR
                         container`"]:::containerClass
         end
         subgraph shell1["Shell"]
-          subgraph python["Pytest"]
-              pytest["pytest test runner"] -- find test cases --> capi_unit["`test directory
-                                                                            unit test cases`"] -- directly call --> chiller_api["`Chiller API 
+          subgraph python["pytest"]
+              pytest["runner"] -- find tests --> capi_unit["`test directory
+                                                                            unit test cases`"] -- call --> chiller_api["`Chiller API 
                                                                                                                                   code under test`"]
           end
         end
@@ -33,6 +33,45 @@ flowchart LR
 
 
 # Chiller API integration test
+```mermaid
+flowchart LR
+  classDef containerClass fill:#bfb
+  classDef dbClass fill:#8df
+  classDef userClass fill:#fcc
+  classDef ingressClass fill:#ffa
+  subgraph devpc["Developer PC"]
+    subgraph vmware["VMWare Workstation Pro"]
+      subgraph ubuntu["Ubuntu 24.04 LTS"]
+        direction LR
+        db[("`Postgres files
+              Docker volume mount`")]:::dbClass
+        subgraph docker["Docker"]
+          pgcontainer["`PostgreSQL 
+                        container`"]:::containerClass
+        end
+        subgraph shell1["Shell 1"]
+          subgraph python1["pytest"]
+              pytest["runner"] -- find test cases --> capi_unit["`integration_test directory
+                                                                               test cases`"] -- directly call --> chiller_sdk["`Chiller SDK 
+                                                                                                                                  generated code`"]
+          end
+        end
+        subgraph shell2["Shell 2"]
+          subgraph flask["flask dev server"]
+              chiller_api["`chiller_api 
+                     code under test`"]
+          end
+        end
+      end
+    end
+  end
+  class ubuntu userClass
+  pgcontainer -- read/write --> db
+  chiller_sdk -- HTTP -->  flask
+  chiller_api -- SQL port 5432 --> pgcontainer
+```
+
+
 ```mermaid
     C4Deployment
     title Deployment diagram Chiller API integration test
