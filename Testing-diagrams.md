@@ -71,6 +71,31 @@ flowchart LR
   chiller_api -- SQL port 5432 --> pgcontainer
 ```
 
+# Chiller Frontend unit test
+```mermaid
+flowchart LR
+  classDef containerClass fill:#bfb
+  classDef dbClass fill:#8df
+  classDef userClass fill:#fcc
+  classDef ingressClass fill:#ffa
+  subgraph devpc["Developer PC"]
+    subgraph vmware["VMWare Workstation Pro"]
+      subgraph ubuntu["Ubuntu 24.04 LTS"]
+        direction LR
+        subgraph shell1["Shell"]
+          subgraph python1["pytest"]
+              pytest["runner"] -- find test cases --> frontend_int["`tests directory
+                                                                     unit test cases`"] -- directly call --> chiller_fe["Chiller frontend"] 
+              chiller_fe --> mt_sdk["`mock Chiller SDK
+                                     monkey-patched`"]
+          end
+        end
+      end
+    end
+  end
+  class ubuntu userClass
+```
+
 # Chiller Frontend integration test
 ```mermaid
 flowchart LR
