@@ -12,15 +12,19 @@
                  Container(pgcontainer, "Chiller DB", "Docker container", "PostgreSQL")
               }
               ContainerDb(pgfile, "Postgres files", "local filesystem", "Mount in docker container")
-              Deployment_Node(shell1, "Shell", "bash", "user session") {
-                 Container(pytest, "Unit test run", "pytest", "run unit tests")
-                 Container(chiller_api, "Chiller API", "python", "code under test")
+              Deployment_Node(shell1, "Shell", "bash") {
+                 Deployment_Node(python3, "Python3 interpreter") {
+                    Component(pytest, "Test runner", "pytest")
+                    Component(capi_unit, "Unit test cases", "python")
+                    Component(chiller_api, "Chiller API", "python", "code under test")
+                 }
               }
            }
         }
    }
    Rel(pgcontainer, pgfile, "Reads from and writes to", "Docker volume")
-   Rel(pytest, chiller_api, "execute tests")
+   Rel(pytest, capi_unit, "find test cases")
+   Rel(capi_unit, chiller_api, "directly call functions")
    Rel(chiller_api, pgcontainer, "SQL", "TCP 5432")
    UpdateRelStyle(pgcontainer, pgfile, $offsetY="-40", $offsetX="5")
 
