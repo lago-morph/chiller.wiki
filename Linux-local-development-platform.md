@@ -463,11 +463,12 @@ flowchart LR
     end
   end
   class ubuntu userClass
-  class fe_container, api_container containerClass
+  class fe_container containerClass
+  class api_container containerClass
   pgcontainer -- read/write --> db
-  browser -- HTTP --> fe_container
-  chrome -- HTTP --> fe_container
-  chiller_sdk -- HTTP -->  api_container
+  browser -- HTTP port 8222 --> fe_container
+  chrome -- HTTP port 8222 --> fe_container
+  chiller_sdk -- HTTP port 80 -->  api_container
   chiller_api -- SQL port 5432 --> pgcontainer
 ```
 ### Procedures
