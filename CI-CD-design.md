@@ -250,11 +250,54 @@ on approve pull request into release branch
 ## Create runtime environment (reusable)
 - Create environment based on terraform script specified
 - Run tests associated with script
+## System test new environment (reusable)
+- Run workflow - create runtime environment (system test)
+- Deploy helm chart for given version
+- Run automated system test scripts for given version
 ## Run deployment test
 on manual activation
 on create pull request into main
-- Create runtime environment (system test)
-- Deploy release version of system using helm chart
-- Run automated system test scripts
-- On failure, create issue
-- On success, tear down environment
+1. System test new environment
+  - Run workflow system test new environment (dev release version of code, system test terraform)
+  - If failure, create issue, exit
+  - If success, remove environment just created
+2. System test upgrade
+  - Run workflow system test new environment (production version of code, system test terraform)
+  - If failure, create issue, exit
+  - Deploy helm chart as upgrade for dev release version
+  - Run automated system test scripts for dev release version
+  - If failure, create issue, exit
+  - If success, remove environment just created
+3. Load test
+  - Run workflow system test new environment (dev release version of code, load test terraform)
+  - If failure, create issue, exit
+  - deploy load testing helm chart for simulated users
+  - run load test
+  - If failure, create issue, exit
+  - If success, remove environment just created
+## Create system test environment
+on demand only
+  - Run workflow system test new environment (dev release version of code, system test terraform)
+  - If failure, create issue (test failed), exit
+  - If success, create issue (reminder to delete environment), exit
+## Tear down environment
+on issue closed (marked as environment issue)
+- Tear down referenced environment
+## Deploy into production
+on approve pull request into main
+- Back up production database
+- Deploy update helm chart
+- Start automated monitoring process with metrics for deployment
+- if monitoring indicates problem
+  - roll back install
+  - delete merge into main
+  - create issue
+- if monitoring indicates ok
+  - label merge commit with version
+  - label containers on ghcr with version (e.g., 1.0.0) and LATEST tags
+  - publish helm charts with same labels as containers
+## Deploy into new production environment
+on manual activation
+- if environment already exists, create issue, exit
+- Run workflow system test new environment (latest main release of code, production terraform)
+- If failure, create issue, exit (note that when issue is closed environment will be automatically torn down)
