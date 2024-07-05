@@ -428,6 +428,49 @@ The application will be available at http://127.0.0.1:8222/
 
 ## Chiller docker integration testing
 We can test all three components in docker images.
+
+### Diagram
+```mermaid
+flowchart LR
+  classDef containerClass fill:#bfb
+  classDef dbClass fill:#8df
+  classDef userClass fill:#fcc
+  subgraph devpc["Developer PC"]
+    browser["web browser"]
+    subgraph vmware["VMWare Workstation Pro"]
+      subgraph ubuntu["Ubuntu 24.04 LTS"]
+        direction LR
+        db[("`Postgres files
+              Docker volume mount`")]:::dbClass
+        subgraph docker["Docker"]
+          pgcontainer["`PostgreSQL 
+                        container`"]:::containerClass
+          subgraph api_container["gunicorn container"]
+            chiller_api["chiller_api"]
+          end
+          subgraph fe_container["gunicorn container"]
+              chiller_fe["chiller_frontend"] --> chiller_sdk["`Chiller SDK 
+                                                         generated code`"]
+          end
+        end
+        subgraph shell1["Shell 1"]
+          subgraph python1["pytest"]
+              pytest["runner"] -- find test cases --> frontend_br["`browser_tests directory
+                                                                     selenium test cases`"] --> chrome["chromium driver"]
+          end
+        end
+      end
+    end
+  end
+  class ubuntu userClass
+  class fe_container, api_container containerClass
+  pgcontainer -- read/write --> db
+  browser -- HTTP --> fe_container
+  chrome -- HTTP --> fe_container
+  chiller_sdk -- HTTP -->  api_container
+  chiller_api -- SQL port 5432 --> pgcontainer
+```
+### Procedures
 Note, for this to work the .dockerignore files have to be edited to remove the "dist" directories under each component.
 First, ensure that the latest version of the install packages have been built.
 
