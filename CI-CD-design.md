@@ -1,20 +1,31 @@
 # Overview
-When working on a project, there are several branches:
-- main - protected branch for code deployed to production.  Can only be modified by pull requests and their associated github actions.
-- release-a.b.c - protected branch for the projected upcoming release.  Can only be modified with pull request which triggers CI/CD(elivery) process for code to be merged
+Automated CI/CD will be handled by using GitHub Actions.  We will handle:
+- Continuous integration (check that automated unit and integration tests are successful)
+- Continuous delivery (build artifacts ready for deployment and make them available in a central location)
+- Continuous deployment (automatically deploy new releases into production, on-demand creation and tear-down of private production-like versions of the application)
+When necessary I will distinguish between the two Ds by specifying CI/CD(elivery) or CI/CD(eployment).
+
+The actions are described below after the example.
+
+## Branches
+There are three types of branches:
+- main - single protected branch for code deployed to production.  Can only be modified by pull requests and their associated github actions.
+- release-a.b.c - protected branch for a planned upcoming release.  Can only be modified with pull request which triggers CI/CD(elivery) process for code to be merged
 - feature releases - anything not named main or release-* - ephemeral, deleted after merging
 
-Any pull request into a release-a.b.c triggers the CI/CD(elivery) cycle.  Any pull request into main must come from a release-* branch and will trigger the CI/CD(elivery) cycle.
+## CI/CD triggers
+A pull request into a release-a.b.c branch triggers the CI/CD(elivery) cycle.  Any pull request into main must come from a release-* branch and will trigger the CI/CD(elivery) cycle.
 
+## Components
 The overall system consists of the following components:
 - Back-end api services
 - Front end user interface
 - Helm chart for deploying application
   - parameterized for system test-new, system test-upgrade, load test, production-new, and production-upgrade
-- Terraform scripts for creating environments
+- Terraform script for creating environment
   - parameterized for system test, load test, and production
 
-Each component must define automated tests for testing the component.  These automated tests might include test scripts, test data, for the load test additional software and/or helm charts for simulating load, for production upgrade an automated process for monitoring the upgrade and metrics for determining if an upgrade is successful or needs to be immediately rolled back.
+Each component includes automated tests.  At a minimum this includes unit tests, integration tests, and system tests.  These automated tests might include test scripts, test data, for the load test additional software and/or helm charts for simulating load, for production upgrade an automated process for monitoring the upgrade and metrics for determining if an upgrade is successful or needs to be immediately rolled back.
 
 # Example
 We start by creating branch release-1.0.0 from main.  We update the readme and some other files, and commit it as a starting point for development.  We actually do this by creating a feature release, a pull request, and approve the pull request.  That will trigger builds for containers, helm charts, and terraform scripts that come from main, which will be available now if we want to trigger deployment or system test environments in our release branch.  Those on-demand system test and deployment test features will only be available after the first pull request is approved into the release branch.
@@ -230,6 +241,7 @@ gitGraph
 # Actions
 ## Test and build
 on create pull request to branch called "release-*"
+- locally merge into release branch - if cannot automatically merge, fail (user should clean up their branch before making the pull request)
 - unit test chiller_frontend (no external dependencies)
 - unit test chiller_api/db/schema.sql with postgres container and psql
 - unit test chiller_api with postgres container
@@ -256,7 +268,7 @@ on approve pull request into release branch
 - Run workflow - create runtime environment (system test)
 - Deploy helm chart for given version
 - Run automated system test scripts for given version
-## Run deployment test
+## Run deployment test (template - instance created for each release-* branch?  Or can we parameterize easily?)
 on manual activation
 on create pull request into main
 1. System test new environment
@@ -277,7 +289,7 @@ on create pull request into main
   - run load test
   - If failure, create issue, exit
   - If success, remove environment just created
-## Create system test environment
+## Create system test environment (template - created for main and each release-* branch - or can we parameterize somehow?)
 on demand only
   - Run workflow system test new environment (dev release version of code, system test terraform)
   - If failure, create issue (test failed), exit
@@ -303,3 +315,9 @@ on manual activation
 - if environment already exists, create issue, exit
 - Run workflow system test new environment (latest main release of code, production terraform)
 - If failure, create issue, exit (note that when issue is closed environment will be automatically torn down)
+## Create templated actions
+on creation of branch named release-*
+- Create github action specific to this branch of "Create system test environment" and "Run deployment test"
+## Delete templated actions
+on deletion of branch named release-*
+- Delete github actions specific to this branch of "Create system test environment" and "Run deployment test"
