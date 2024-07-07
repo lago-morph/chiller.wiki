@@ -5,19 +5,36 @@
 - on create pull request to branch called "release-*"
 ### Steps
 - locally merge into release branch - if cannot automatically merge, fail (user should clean up their branch before making the pull request)
-- unit test chiller_api/db/schema.sql with postgres container and psql
-- unit test chiller_api with postgres container
-- build chiller_api container with commit hash tag
-- if successful upload container to ghcr.io
-- integration test chiller_api with ghcr chiller_api container and postgres container
-- unit test chiller_frontend (depends on chiller_sdk)
-- integration test chiller_frontend with ghcr chiller_api container and postgres container
-- build chiller_frontend container with commit hash tag
-- if successful upload container to ghcr.io with label of commit hash
-- browser test chiller_frontend with ghcr containers for chiller_api and chiller_frontend and postgres container
+- make sure database is working
+  - unit test chiller_api/db/schema.sql with postgres container and psql
+- build python packages
+- unit test chiller_api
+  - start with postgres container as service
+  - install chiller_api package
+  - run chiller_api unit test
+- build chiller_api container
+  - build chiller_api container with commit hash tag
+  - if successful upload container to ghcr.io
+- integration test chiller_api
+  - start with postgres and chiller_api as services
+  - install chiller_api_client
+  - run chiller_api_client integration tests
+- unit test chiller_frontend
+  - install chiller_api client and chiller_frontend packages
+  - run chiller_frontend unit test
+- integration test chiller_frontend
+  - start with postgres and chiller_api as services
+  - install chiller_api client and chiller_frontend packages
+  - run chiller_frontend integration test
+- build chiller_frontend container
+  - build chiller_frontend container with commit hash tag
+  - if successful upload container to ghcr.io
+- browser test chiller_frontend 
+  - start with postgres, chiller_api, and chiller_frontend as services
+  - install python3-selenium
+  - run frontend browser test
 - PLACEHOLDER unit test, integration test, and build then publish helm charts with name based on commit hash
 - PLACEHOLDER unit test, integration test terraform scripts to create deployment test environments and production environment
-
 ## Label release branch merge
 ### Triggers
 - on approve pull request into release branch
