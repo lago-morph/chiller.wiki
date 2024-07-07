@@ -1,3 +1,9 @@
+## 2024-07-06
+- Started building Github Actions
+  - Postgres container - verify schema loads and can insert into database
+  - Unit test chiller_api with postgres container
+  - Working on building chiller_api container and uploading to ghcr.io
+
 ## 2024-07-05
 - Experimented with free tiers of both AWS and Google Compute Engine.  Unfortunately, the free tier instances available on both cannot run minikube, which is what I really need it for right now.  Also the managed Kubernetes services are not part of the free tier on each.  However, Google gives a $300 credit for new users, AND does not charge your credit card if you exceed the $300 (you have to tell them that you are ready to use it as a paid account first).  I was nervous about going to a plan where we actually pay for usage, because I am worried that if there is a bug in my code we could rack up a big bill without intending to.  So long story short, we will use GCE for this project to take advantage of the free credit.
 - Also looked at helm charts and what it will take to make one.  Looks like a bit of a learning curve, but not terrible.  Will get to that.
