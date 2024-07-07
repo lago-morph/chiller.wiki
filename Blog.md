@@ -1,3 +1,7 @@
+## Task to incorporate somewhere
+- Update local dev env instructions to use docker containers and gunicorn rather than using the flask dev server.  Easier transition into integration test.  Basically follow same flow as the GH Actions use.
+- Slightly (not too much) enhance the selenium browser tests so they also explore some expected error cases, not just the main successful use case.
+
 ## 2024-07-06
 - Started building Github Actions
   - Main runner that calls others
