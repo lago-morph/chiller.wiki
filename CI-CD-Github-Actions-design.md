@@ -13,7 +13,7 @@
   - install chiller_api package
   - run chiller_api unit test
 - build chiller_api container
-  - build chiller_api container with commit hash tag
+  - build chiller_api container with tag chiller_api:${{ github.sha }}
   - if successful upload container to ghcr.io
 - integration test chiller_api
   - start with postgres and chiller_api as services
@@ -27,10 +27,10 @@
   - install chiller_api client and chiller_frontend packages
   - run chiller_frontend integration test
 - build chiller_frontend container
-  - build chiller_frontend container with commit hash tag
+  - build chiller_frontend container with tag chiller_frontend:${{ github.sha }}
   - if successful upload container to ghcr.io
 - browser test chiller_frontend 
-  - start with postgres, chiller_api, and chiller_frontend as services
+  - start with postgres, chiller_api, and chiller_frontend as services (using tag :${{ github.sha }})
   - install python3-selenium
   - run frontend browser test
 - PLACEHOLDER unit test, integration test, and build then publish helm charts with name based on commit hash
