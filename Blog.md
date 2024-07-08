@@ -1,6 +1,16 @@
 ## Task to incorporate somewhere
-- Update local dev env instructions to use docker containers and gunicorn rather than using the flask dev server.  Easier transition into integration test.  Basically follow same flow as the GH Actions use.
+- Update local dev env instructions to use docker containers and gunicorn rather than using the flask dev server.  This is sort of done at the end of the local dev page, but could be a lot clearer.  Easier transition into integration test.  Basically follow same flow as the GH Actions use.
 - Slightly (not too much) enhance the selenium browser tests so they also explore some expected error cases, not just the main successful use case.
+
+## 2024-07-07
+- Got most of build and test Action written and lightly tested
+  - Manually invoked, so doesn't trigger (or merge release branch into feature branch for testing)
+  - Nothing for helm charts
+  - Nothing for terraform scripts
+- I really don't like that I can't organize actions into subdirectories.  It is very annoying.  I have to have a naming standard for the scripts to organize them, and they are just shown as one long list.  Ugh.
+- Marta asked why a pull request into a release branch has to be approved.  Good question, maybe just automatically approve them if build and test action works
+- Next up is basic helm chart for new install
+- After that a terraform script that spins up a single VM on GCE, installs minikube, deploys the helm chart and runs some tests to make sure it was successful
 
 ## 2024-07-06
 - Started building Github Actions
