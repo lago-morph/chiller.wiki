@@ -3,33 +3,33 @@
 - Makefile
 - chiller_api.yaml
 - api
-      - dist
-      - Dockerfile
-      - chiller_api
-        - db
-        - controllers
-        - models
-        - swagger
-        - test
+  - dist
+  - Dockerfile
+  - chiller_api
+    - db
+    - controllers
+    - models
+    - swagger
+    - test
 - sdk
-      - dist
-      - docs
-      - chiller_api_client
-        - api
-        - models
-      - test
-      - integration_test
+  - dist
+  - docs
+  - chiller_api_client
+    - api
+    - models
+  - test
+  - integration_test
 - frontend
-      - dist
-      - Dockerfile
-      - chiller_frontend
-        - templates
-          - movies
-          - user
-        - static
-      - test
-      - integration_test
-      - browser_test
+  - dist
+  - Dockerfile
+  - chiller_frontend
+    - templates
+      - movies
+      - user
+    - static
+  - test
+  - integration_test
+  - browser_test
 
 # Future repository structure once we get .NET components
 - README.md
