@@ -11,6 +11,7 @@
 - Opened my [first ever pull request](https://github.com/helmfile/helmfile/pull/1618) for a typo in the README.md file for helmfile.  Exciting!
 - Found a GitHub Action [for deploying Minikube](https://github.com/medyagh/setup-minikube).  It also includes building images, so that might shortcut some of the current process with my build and test.
 - Created a Makefile in the repository root that automates most of the repetitive developer actions.  There is no dependency analysis here - it is just using Make as a convenient packager for small scripts.  It includes building python packages, docker images, starting and stopping images, initializing the postgres DB schema, and running unit, integration, and browser tests.  Added references to commands in dev environment page.  Need to remove the old stuff though.
+- Fixed directory structure wiki page.  It was showing the "new" structure that we agreed on several weeks ago.  But then Marta hasn't worked on the .NET stuff and I haven't migrated the file structure.  So now it has the current structure and the planned structure once we add .NET components into the mix.
 
 ## 2024-07-07
 - Got most of build and test Action written and lightly tested
