@@ -9,6 +9,7 @@
 - An alternative to helmfile is the [helm chart provider](https://github.com/hashicorp/terraform-provider-helm) for Terraform.  helmfile looks simple to use for development of GH Actions, but long term managing the helm deployments using Terraform might be easier.  I don't know now, will figure it out later.
 - Found out you can use any Open Container Interface (OCI) registry to store basically anything.  ghcr is an OCI-compliant registry.  Specifically, it [can be used](https://helm.sh/docs/topics/registries/) for helm charts.
 - Opened my [first ever pull request](https://github.com/helmfile/helmfile/pull/1618) for a typo in the README.md file for helmfile.  Exciting!
+- Found a GitHub Action [for deploying Minikube](https://github.com/medyagh/setup-minikube).  It also includes building images, so that might shortcut some of the current process with my build and test.
 
 ## 2024-07-07
 - Got most of build and test Action written and lightly tested
