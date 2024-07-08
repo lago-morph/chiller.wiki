@@ -1,3 +1,40 @@
+# Current directory structure
+- README.md
+- Makefile
+- chiller_api.yaml
+  - api
+      - chiller_api
+        - controllers
+        - models
+        - swagger
+        - test
+  - sdk
+      - docs
+      - chiller_api_client
+        - api
+        - models
+      - test
+      - integration_test
+  - frontend
+      - chiller
+        - templates
+          - movies
+          - user
+        - static
+      - test
+
+
+- db
+  - sql
+  - test_data
+- src
+  - dotnet
+    - backend
+    - frontend
+  - python
+    - backend
+
+# Future repository structure once we get .NET components
 - README.md
 - chiller_api.yaml
 - db
