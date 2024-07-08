@@ -35,6 +35,7 @@
   - run frontend browser test
 - PLACEHOLDER unit test, integration test, and build then publish helm charts with name based on commit hash
 - PLACEHOLDER unit test, integration test terraform scripts to create deployment test environments and production environment
+
 ## Label release branch merge
 ### Triggers
 - on approve pull request into release branch
