@@ -2,6 +2,11 @@
 - Update local dev env instructions to use docker containers and gunicorn rather than using the flask dev server.  This is sort of done at the end of the local dev page, but could be a lot clearer.  Easier transition into integration test.  Basically follow same flow as the GH Actions use.
 - Slightly (not too much) enhance the selenium browser tests so they also explore some expected error cases, not just the main successful use case.
 
+## 2024-07-08
+- Binge-read the Helm documentation.  Have a pretty good handle on what I need to do there.  It is pretty straightforward.
+- Found [helmfile](https://github.com/helmfile/helmfile).  helmfile is a declarative way of stating which helm charts should be installed on a cluster.  Because it works off a single config file, that file can be in git and version controlled.  I plan to use this.
+- Found out you can use any Open Container Interface (OCI) registry to store basically anything.  ghcr is an OCI-compliant registry.  Specifically, it [can be used](https://helm.sh/docs/topics/registries/) for helm charts.
+
 ## 2024-07-07
 - Got most of build and test Action written and lightly tested
   - Manually invoked, so doesn't trigger (or merge release branch into feature branch for testing)
