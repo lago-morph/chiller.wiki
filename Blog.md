@@ -4,7 +4,9 @@
 
 ## 2024-07-08
 - Binge-read the Helm documentation.  Have a pretty good handle on what I need to do there.  It is pretty straightforward.
-- Found [helmfile](https://github.com/helmfile/helmfile).  helmfile is a declarative way of stating which helm charts should be installed on a cluster.  Because it works off a single config file, that file can be in git and version controlled.  I plan to use this.
+- [Avionix](https://github.com/zbrookle/avionix?tab=readme-ov-file) is a way of building Helm charts using python.  The advantage is that you can use inheritance to minimize duplication for large projects.  Not necessary for this project, but something to know about for the future.
+- Found [helmfile](https://github.com/helmfile/helmfile).  helmfile is a declarative way of stating which helm charts should be installed on a cluster.  Because it works off a single config file, that file can be in git and version controlled.  I will try using this.
+- An alternative to helmfile is the [helm chart provider](https://github.com/hashicorp/terraform-provider-helm) for Terraform.  helmfile looks simple to use for development of GH Actions, but long term managing the helm deployments using Terraform might be easier.  I don't know now, will figure it out later.
 - Found out you can use any Open Container Interface (OCI) registry to store basically anything.  ghcr is an OCI-compliant registry.  Specifically, it [can be used](https://helm.sh/docs/topics/registries/) for helm charts.
 
 ## 2024-07-07
