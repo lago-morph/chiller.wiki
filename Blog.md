@@ -8,6 +8,7 @@
 - Found [helmfile](https://github.com/helmfile/helmfile).  helmfile is a declarative way of stating which helm charts should be installed on a cluster.  Because it works off a single config file, that file can be in git and version controlled.  I will try using this.
 - An alternative to helmfile is the [helm chart provider](https://github.com/hashicorp/terraform-provider-helm) for Terraform.  helmfile looks simple to use for development of GH Actions, but long term managing the helm deployments using Terraform might be easier.  I don't know now, will figure it out later.
 - Found out you can use any Open Container Interface (OCI) registry to store basically anything.  ghcr is an OCI-compliant registry.  Specifically, it [can be used](https://helm.sh/docs/topics/registries/) for helm charts.
+- Opened my [first ever pull request](https://github.com/helmfile/helmfile/pull/1618) for a typo in the README.md file for helmfile.  Exciting!
 
 ## 2024-07-07
 - Got most of build and test Action written and lightly tested
