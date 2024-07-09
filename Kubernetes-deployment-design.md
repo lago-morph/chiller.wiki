@@ -1,31 +1,37 @@
 ```mermaid
 flowchart LR
-  classDef apiClass fill:#bfb
+  classDef serviceClass fill:#bfb
   classDef dbClass fill:#8df
   classDef userClass fill:#fcc
   classDef ingressClass fill:#ffa
+  classDef podClass fill:#edf
+  classDef secretClass fill:#fda
+  classDef containerClass fill:#eee
   subgraph cluster
     direction LR
-    ingress:::ingressClass --> frontend-service
-    subgraph frontend
-        direction TB
-        frontend-service
+    subgraph frontend-deployment
+      frontend-pod-1
+      frontend-pod-n
     end
-    subgraph backend
-        direction BT
-        api-service-user:::apiClass
-        api-service-movies:::apiClass
+    subgraph api-deployment
+      api-pod-1
+      api-pod-n
     end
-    subgraph database
-      db[(DB)]:::dbClass
+    subgraph db-pod
+      db-container --- db-secret1[/db-secret/]
+      db-container --> db-file[(DB-PVC)]:::dbClass
     end
-    api-gateway
+    subgraph api-pod-1
+      api-container --- db-secret2[/db-secret/]
+    end
+    subgraph api-pod-n
+      api-container2[api-container] --- db-secret3[/db-secret/]
+    end
+    ingress:::ingressClass --> frontend-service:::serviceClass --> frontend-pod-1 & frontend-pod-n -->
+    api-service:::serviceClass --> api-pod-1 & api-pod-n --> db-service:::serviceClass --> db-pod
   end
-  frontend-service --> api-gateway
-  api-gateway --> api-service-user
-  api-gateway --> api-service-movies
-        api-service-user -.-> db 
-        api-service-movies -.-> db
-
+  class db-pod,api-pod-1,api-pod-n,frontend-pod-1,frontend-pod-n podClass
+  class db-secret1,db-secret2,db-secret3 secretClass
+  class db-container,api-container,api-container2 containerClass
   user((user)):::userClass --> ingress
 ```
