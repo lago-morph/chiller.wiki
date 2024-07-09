@@ -1,4 +1,32 @@
-# Testing deployment
+# Testing configuration
+Internal images are tagged by the commit hash (if generated on-demand) or the RC version tag (if generated as part of a pull request to main).
+## Deployments
+### chiller_frontend
+replicas: 2
+image: chiller_frontend
+### chiller_api
+replicas: 2
+image: chiller_api
+### sim_user
+replicas: 2+
+image: sim_user
+## Pods
+### postgres
+image: postgres:16.3-alpine
+secret: db_auth
+The database is in a single pod.  For testing, the database files are ephemeral and located inside the container image.  The secret is for the username and password to access the database.
+## Services
+### chiller_frontend
+Exposes chiller_frontend deployment
+### chiller_api
+Exposes chiller_api deployment
+### postgres
+Exposes postgres pod
+## Secrets
+### db_auth
+PGUSER: postgres
+PGPASSWORD: random alphanumeric string 24 characters
+
 ```mermaid
 flowchart LR
   classDef serviceClass fill:#bfb
@@ -26,13 +54,13 @@ flowchart LR
       subgraph db-container[postgres:16.3-alpine]
         postgres[[postgres]] --> db-file[(temp DB)]:::dbClass
       end
-      db-container --- db-secret1[/secret db/]
+      db-container --- db-secret1[/secret db_auth/]
     end
     subgraph api-pod-1[pod chiller_api]
-      api-container[chiller_api:latest] --- db-secret2[/secret db/]
+      api-container[chiller_api:latest] --- db-secret2[/secret db_auth/]
     end
     subgraph api-pod-n[pod chiller_api]
-      api-container2[chiller_api:latest] --- db-secret3[/secret db/]
+      api-container2[chiller_api:latest] --- db-secret3[/secret db_auth/]
     end    
     frontend-service[svc chiller_frontend]:::serviceClass --> frontend-pod-1 & frontend-pod-n -->
     api-service[svc chiller_api]:::serviceClass --> api-pod-1 & api-pod-n --> db-service[svc chiller_postgres]:::serviceClass --> db-pod
@@ -42,7 +70,7 @@ flowchart LR
   class db-secret1,db-secret2,db-secret3 secretClass
   class db-container,api-container,api-container2 containerClass
 ```
-# Production deployment
+# Production configuration
 ```mermaid
 flowchart LR
   classDef serviceClass fill:#bfb
