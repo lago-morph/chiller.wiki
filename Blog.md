@@ -9,6 +9,7 @@
   - Initializing the postgres database was a bit tricky.  But it turns out that if you just put an *.sql file in a certain directory in the image, it will run it, as long as the data directory is empty.  It will be ignored if you hook it up to an existing database (non-empty db files directory), which is exactly the behavior we want.  I created a configmap with the schema.sql file and mounted it into the pod in the right place.  Trying to figure out how to get this into the helm file - will need to have a "build" step I guess where it copies the right version of schema.sql from the api/chiller_api/db directory into the helm chart directory.
   - I could not for the life of me figure out how to get it to pull images from my local docker cache.  I ended up pulling versions with commit hash tags from ghcr.io.  I guess this is OK, as in testing this is how I will do it anyway ("latest" doesn't make much sense for non-production code).
 - I need to create a docker image to run the Selenium tests.  Then I can simulate some users.
+- Built the api-deployment.yaml template in Helm.  It seems to generate OK.  The rest should be very fast.
 
 ## 2024-07-08
 - Binge-read the Helm documentation.  Have a pretty good handle on what I need to do there.  It is pretty straightforward.
