@@ -1,6 +1,13 @@
-## Task to incorporate somewhere
+## Tasks to incorporate somewhere
 - Update local dev env instructions to remove the old details.  I've added the new Make-based commands, but they are interspersed with all the old cruft.
 - Slightly (not too much) enhance the selenium browser tests so they also explore some expected error cases, not just the main successful use case.
+
+## 2024-07-09
+- Got app running under minikube on linux VM
+  - The manifests I used are in /helm/proto.  Create the secret and configmap first, then the rest can be created en-masse.  I put a Makefile with some shortcut commands in that directory just so I could build and tear down the prototype quickly (`make create-all`, `make delete-all`, `make port-forward`, 'make test-curl`).
+  - To test with browser had to port forward.  Forwarding to 8080 gave strange results - I think there is another docker container running outside of minikube that was confusing things.  Ended up doing `kubectl port-forward service/chiller-frontend --address=192.168.88.130 8081:80`.  That address is the external IP of the VM, so I was able to just point my normal chrome browser at `192.168.88.130:8081/` and browse through the application!
+  - Initializing the postgres database was a bit tricky.  But it turns out that if you just put an *.sql file in a certain directory in the image, it will run it, as long as the data directory is empty (it will be ignored if you hook it up to an existing database).  Which is exactly the behavior we want.  I created a configmap with the schema.sql file.  Trying to figure out how to get this into the helm file - will need to have a "build" step I guess where it copies the right version of schema.sql from the api/chiller_api/db directory into the helm chart directory.
+  - I could not for the life of me figure out how to get it to pull images from my local docker cache.  I ended up pulling versions with commit hash tags from ghcr.io.  I guess this is OK, as in testing this is how I will do it anyway ("latest" doesn't make much sense for non-production code).
 
 ## 2024-07-08
 - Binge-read the Helm documentation.  Have a pretty good handle on what I need to do there.  It is pretty straightforward.
