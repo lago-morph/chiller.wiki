@@ -2,6 +2,35 @@
 - Update local dev env instructions to remove the old details.  I've added the new Make-based commands, but they are interspersed with all the old cruft.
 - Slightly (not too much) enhance the selenium browser tests so they also explore some expected error cases, not just the main successful use case.
 
+## 2024-07-10
+- Got helm file working for a clean install with database in the postgres image
+  - Still need to add template/tests to ensure install successful
+  - Still need to handle upgrade (not database) vs. fresh install
+- Discovered the Cloud Posse [SweetOps](https://docs.cloudposse.com/category/fundamentals/) methodology and code.  A lot of things to think about there.
+- Possible next steps
+  - Application
+    - Simulated test users for loading application
+  - Helm
+    - Finish helm file by adding tests and making it work for an upgrade (not a database-changing upgrade)
+    - Figure out how to properly build helm file (or change db creation approach so it isn't necessary).  It needs to grab schema.sql somehow and needs to install specific image tags depending on what it is being used for (maybe that is an override of the values.yaml file when needed?)
+    - Figure out how to build and test helm file with Github Action and store it in ghcr
+  - Terraform
+    - Start learning terraform
+    - Get to point where I can deploy a minikube image on GCE and deploy helm file, run helm test, then tear down environment
+  - Documentation
+    - Clean up the local Linux dev environment documentation (it has been simplified with the Makefile in the root of the repository)
+  - Github repo setup
+    - Implement protected main and release branches and associated restrictions
+    - Integrate the build and test (at least) action into this structure
+  - Other learning
+    - Golang
+    - Istio
+    - Prometheus
+    - Packer/Vagrant
+    - Opsgenie
+    - Google Cloud basics
+    - Datadog
+
 ## 2024-07-09
 - Got app running under minikube on linux VM
   - The manifests I used are in /helm/proto.  Create the secret and configmap first, then the rest can be created en-masse.  I put a Makefile with some shortcut commands in that directory just so I could build and tear down the prototype quickly (`make create-all`, `make delete-all`, `make port-forward`, `make test-curl`).
