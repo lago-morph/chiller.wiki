@@ -2,6 +2,13 @@
 - Update local dev env instructions to remove the old details.  I've added the new Make-based commands, but they are interspersed with all the old cruft.
 - Slightly (not too much) enhance the selenium browser tests so they also explore some expected error cases, not just the main successful use case.
 
+## 2024-07-11
+- Looked at a few k8s-IoT related things
+  - [KubeEdge](https://kubeedge.io/) framework used to connect IoT edge to k8s - used for some huge projects in China, CNCF project
+  - [k3s](https://docs.k3s.io/), [MicroK8s](https://microk8s.io/docs) two distributions, can hook up nodes using these to regular k8s clusters 
+  - [An article](https://overcast.blog/building-a-kubernetes-native-iot-edge-computing-platform-839ebf7606cd) about hooking up resource-constrained nodes to k8s clusters and installing Istio, Prometheus, Grafana, Fluentd, Elasticsearch, and Kibana 
+  - [Shifu](https://github.com/Edgenesis/shifu?tab=readme-ov-file) - a framework where edge nodes connect directly to embedded hardware 
+
 ## 2024-07-10
 - Got helm file working for a clean install with database in the postgres image
   - Still need to add template/tests to ensure install successful
