@@ -14,6 +14,11 @@
 - [kdash](https://github.com/kdash-rs/kdash) - a terminal-based UI for monitoring a k8s cluster - not sure where the distinction is yet between k9s and kdash
 - [kubectl-tree](https://github.com/ahmetb/kubectl-tree?tab=readme-ov-file) a plugin for kubectl that shows things like deployments with their dependent replicasets and pods
 - [mirrord](https://github.com/metalbear-co/mirrord) and an [article](https://itnext.io/why-fast-feedback-loops-matter-when-working-with-kubernetes-58b8d2cb8e8e) describing it - run local applications in the context of a remote k8s cluster
+- [Hatch](https://hatch.pypa.io/latest/) a CLI for managing python projects (build, test, etc.)
+- [Cookiecutter](https://cookiecutter.readthedocs.io/en/stable/) essentially a templating language for Python projects - lots and lots of templates on Github)
+- [ttl.sh](https://ttl.sh/) - an anonymous place to store WIP docker images for up to 24 hours - anonymous, no login required
+- [just](https://just.systems/man/en/chapter_1.html) - an alternative to Make for working with scripts and command lines, rather than the build orientation that Make has
+- [Starship](https://starship.rs/) - a sophisticated prompt for a command line shell that sort of tracks your state in a way that is very compelling to me
 
 ## 2024-07-10
 - Got helm file working for a clean install with database in the postgres image
