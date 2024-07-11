@@ -28,6 +28,7 @@ flowchart LR
         postgres[[postgres]] --> db-file[(temp DB)]:::dbClass
       end
       db-container --- db-secret1[/secret db_auth/]
+      db-container --- db-schema[/configMap schema.sql/]
     end
     subgraph api-pod-1[pod chiller_api]
       api-container[chiller_api:latest] --- db-secret2[/secret db_auth/]
@@ -40,7 +41,7 @@ flowchart LR
   end
   sim-user-pod-1 & sim-user-pod-n --> frontend-service
   class db-pod,api-pod-1,api-pod-n,frontend-pod-1,frontend-pod-n,sim-user-pod-1,sim-user-pod-n podClass
-  class db-secret1,db-secret2,db-secret3 secretClass
+  class db-secret1,db-secret2,db-secret3,db-schema secretClass
   class db-container,api-container,api-container2 containerClass
 ```
 Internal images are tagged by the commit hash (if generated on-demand) or the RC version tag (if generated as part of a pull request to main).
