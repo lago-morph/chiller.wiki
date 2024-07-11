@@ -41,7 +41,7 @@ Possible next steps
   - Google Cloud basics
   - Argo/CD
   - [Kargo](https://kargo.akuity.io/) (promoting artifacts through different environments)
-  - cert-manager
+  - [cert-manager](https://cert-manager.io/)
 
 ## 2024-07-09
 - Got app running under minikube on linux VM
