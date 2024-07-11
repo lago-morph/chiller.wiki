@@ -15,8 +15,9 @@
     - Figure out how to properly build helm file (or change db creation approach so it isn't necessary).  It needs to grab schema.sql somehow and needs to install specific image tags depending on what it is being used for (maybe that is an override of the values.yaml file when needed?)
     - Figure out how to build and test helm file with Github Action and store it in ghcr
   - Terraform
-    - Start learning terraform
+    - Start learning Terraform
     - Get to point where I can deploy a minikube image on GCE and deploy helm file, run helm test, then tear down environment
+    - Look at frameworks for Terraform like [Atmos](https://atmos.tools/introduction/) or [Terraspace](https://terraspace.cloud/)
   - Documentation
     - Clean up the local Linux dev environment documentation (it has been simplified with the Makefile in the root of the repository)
   - Github repo setup
@@ -28,6 +29,7 @@
     - Prometheus
     - Packer/Vagrant
     - Google Cloud basics
+    - Argo/CD
 
 ## 2024-07-09
 - Got app running under minikube on linux VM
