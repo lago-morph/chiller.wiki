@@ -14,7 +14,7 @@ There are three types of branches:
 - feature releases - anything not named main or release-* - ephemeral, deleted after merging
 
 ## CI/CD triggers
-A pull request into a release-a.b.c branch triggers the CI/CD(elivery) cycle.  Any pull request into main must come from a release-* branch and will trigger the CI/CD(elivery) cycle.
+A pull request into a release-a.b.c branch triggers the CI/CD(elivery) cycle.  Any pull request into main must come from a release-* branch and will trigger the CI/CD(eployment) cycle.
 
 ## Components
 The overall system consists of the following components:
