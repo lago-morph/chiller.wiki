@@ -9,6 +9,11 @@
   - [An article](https://overcast.blog/building-a-kubernetes-native-iot-edge-computing-platform-839ebf7606cd) about hooking up resource-constrained nodes to k8s clusters and installing Istio, Prometheus, Grafana, Fluentd, Elasticsearch, and Kibana 
   - [Shifu](https://github.com/Edgenesis/shifu?tab=readme-ov-file) - a framework where edge nodes connect directly to embedded hardware
 - Ran across an [article](https://cloudrumble.net/blog/building-pipelines-dagger) that introduced [Dagger](https://docs.dagger.io/).  Dagger is a way of doing CI/CD pipelines using a docker image on your local workstation (to test them), then easily integrating the same actions into something like GitHub Actions.  Debugging Actions is excruciating because you might have to wait 5 minutes to find out you have a small typo somewhere.
+- [viddy](https://github.com/sachaos/viddy), a nicer, more modern tool to "watch" command-line tools
+- [k9s](https://github.com/derailed/k9s) - a terminal-based combination monitoring and control panel for k8s cluster 
+- [kdash](https://github.com/kdash-rs/kdash) - a terminal-based UI for monitoring a k8s cluster - not sure where the distinction is yet between k9s and kdash
+- [kubectl-tree](https://github.com/ahmetb/kubectl-tree?tab=readme-ov-file) a plugin for kubectl that shows things like deployments with their dependent replicasets and pods
+- [mirrord](https://github.com/metalbear-co/mirrord) and an [article](https://itnext.io/why-fast-feedback-loops-matter-when-working-with-kubernetes-58b8d2cb8e8e) describing it - run local applications in the context of a remote k8s cluster
 
 ## 2024-07-10
 - Got helm file working for a clean install with database in the postgres image
