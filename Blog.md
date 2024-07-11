@@ -11,9 +11,10 @@
   - Application
     - Simulated test users for loading application
   - Helm
-    - Finish helm file by adding tests and making it work for an upgrade (not a database-changing upgrade)
-    - Figure out how to properly build helm file (or change db creation approach so it isn't necessary).  It needs to grab schema.sql somehow and needs to install specific image tags depending on what it is being used for (maybe that is an override of the values.yaml file when needed?)
-    - Figure out how to build and test helm file with Github Action and store it in ghcr
+    - Finish helm chart by adding tests and making it work for an upgrade (not a database-changing upgrade)
+    - Figure out how to properly build helm chart (or change db creation approach so it isn't necessary).  It needs to grab schema.sql somehow and needs to install specific image tags depending on what it is being used for (maybe that is an override of the values.yaml file when needed?)
+    - Figure out how to build and test helm chart with Github Action and store it in ghcr
+    - Learn more about [Helmfile](https://github.com/helmfile/helmfile)
   - Terraform
     - Start learning Terraform
     - Get to point where I can deploy a minikube image on GCE and deploy helm file, run helm test, then tear down environment
