@@ -5,7 +5,7 @@ Automated CI/CD will be handled by using GitHub Actions.  We will handle:
 - Continuous deployment (automatically deploy new releases into production, on-demand creation and tear-down of private production-like versions of the application)
 When necessary I will distinguish between the two Ds by specifying CI/CD(elivery) or CI/CD(eployment).
 
-The actions are described below after the example.
+The actions are described in a [different wiki page](https://github.com/lago-morph/chiller/wiki/CI-CD-Github-Actions-design).
 
 ## Branches
 There are three types of branches:
