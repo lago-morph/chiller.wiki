@@ -33,6 +33,7 @@ Possible next steps
   - Packer/Vagrant
   - Google Cloud basics
   - Argo/CD
+  - Kargo (promoting artifacts through different environments)
 
 ## 2024-07-09
 - Got app running under minikube on linux VM
