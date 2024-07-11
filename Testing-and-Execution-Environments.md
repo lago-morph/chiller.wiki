@@ -1,3 +1,5 @@
+# This is old and should be incorporated into the other, more applicable, wiki pages
+
 # Types of testing and the environments required
 
 Each component should have a documented contract with each other component.
