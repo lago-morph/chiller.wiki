@@ -27,9 +27,7 @@
     - Istio
     - Prometheus
     - Packer/Vagrant
-    - Opsgenie
     - Google Cloud basics
-    - Datadog
 
 ## 2024-07-09
 - Got app running under minikube on linux VM
