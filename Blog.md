@@ -7,30 +7,32 @@
   - Still need to add template/tests to ensure install successful
   - Still need to handle upgrade (not database) vs. fresh install
 - Discovered the Cloud Posse [SweetOps](https://docs.cloudposse.com/category/fundamentals/) methodology and code.  A lot of things to think about there.
-- Possible next steps
-  - Application
-    - Simulated test users for loading application
-  - Helm
-    - Finish helm chart by adding tests and making it work for an upgrade (not a database-changing upgrade)
-    - Figure out how to properly build helm chart (or change db creation approach so it isn't necessary).  It needs to grab schema.sql somehow and needs to install specific image tags depending on what it is being used for (maybe that is an override of the values.yaml file when needed?)
-    - Figure out how to build and test helm chart with Github Action and store it in ghcr
-    - Learn more about [Helmfile](https://github.com/helmfile/helmfile)
-  - Terraform
-    - Start learning Terraform
-    - Get to point where I can deploy a minikube image on GCE and deploy helm file, run helm test, then tear down environment
-    - Look at frameworks for Terraform like [Atmos](https://atmos.tools/introduction/) or [Terraspace](https://terraspace.cloud/)
-  - Documentation
-    - Clean up the local Linux dev environment documentation (it has been simplified with the Makefile in the root of the repository)
-  - Github repo setup
-    - Implement protected main and release branches and associated restrictions
-    - Integrate the build and test (at least) action into this structure
-  - Other learning
-    - Golang
-    - Istio
-    - Prometheus
-    - Packer/Vagrant
-    - Google Cloud basics
-    - Argo/CD
+- Ran across an old post about [a manager's schedule vs. a maker's schedule](https://www.paulgraham.com/makersschedule.html).  Very interesting.
+
+Possible next steps
+- Application
+  - Simulated test users for loading application
+- Helm
+  - Finish helm chart by adding tests and making it work for an upgrade (not a database-changing upgrade)
+  - Figure out how to properly build helm chart (or change db creation approach so it isn't necessary).  It needs to grab schema.sql somehow and needs to install specific image tags depending on what it is being used for (maybe that is an override of the values.yaml file when needed?)
+  - Figure out how to build and test helm chart with Github Action and store it in ghcr
+  - Learn more about [Helmfile](https://github.com/helmfile/helmfile)
+- Terraform
+  - Start learning Terraform
+  - Get to point where I can deploy a minikube image on GCE and deploy helm file, run helm test, then tear down environment
+  - Look at frameworks for Terraform like [Atmos](https://atmos.tools/introduction/) or [Terraspace](https://terraspace.cloud/)
+- Documentation
+  - Clean up the local Linux dev environment documentation (it has been simplified with the Makefile in the root of the repository)
+- Github repo setup
+  - Implement protected main and release branches and associated restrictions
+  - Integrate the build and test (at least) action into this structure
+- Other learning
+  - Golang
+  - Istio
+  - Prometheus
+  - Packer/Vagrant
+  - Google Cloud basics
+  - Argo/CD
 
 ## 2024-07-09
 - Got app running under minikube on linux VM
