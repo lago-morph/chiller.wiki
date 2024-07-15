@@ -1,5 +1,8 @@
 ## 2024-07-15
 - Got the shingles vaccine on Friday (7/12).  It clobbered me for a few days.  Back now though.
+- Interesting things I ran across today
+  - [Oh My zsh](https://github.com/ohmyzsh/ohmyzsh/wiki) - zsh with a bunch of plugins pre-installed
+  - [pew](https://github.com/pew-org/pew) - command line tool to manage python virtual environments (much less clunky than the default venv module)
 - Need to start writing this stuff up.  Outline for first set of blog posts
   - First post to introduce toy application and basic CI.  Scenario is moving from single developer to multiple developers.  Key points:
     - This series is to demonstrate basic CI/CD - will not address cloud networking, TLS, security hardening (images, external security, intra-cluster security), monitoring/log management, database migration, database scaling, application features (this is a toy), in-depth helm or terraform, managed kubernetes (EKS, GKS, AKS), more advanced use of k8s, application resiliency (chaos engineering), SRE concepts beyond basic SLO
