@@ -8,6 +8,7 @@
     - Protected main and release* branches in git - brief intro to gitops, github recommended flow
     - What is CI/CD(elivery), what tools broadly are available, and that we will use Github Actions
       - There are [many ways](https://martinfowler.com/articles/branching-patterns.html) to do this - we are using one as an example
+      - Branching strategy less complicated than [git flow](https://nvie.com/posts/a-successful-git-branching-model/), but has a bit more nuance than [GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow)
     - Use of pull request creation to hook in checks of unit, integration, and system tests
     - Use of pull request approval to build and push tagged version of containers
   - Second post focus on basic CD(elivery) with Helm
