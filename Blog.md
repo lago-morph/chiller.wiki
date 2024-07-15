@@ -2,7 +2,7 @@
 - Got the shingles vaccine on Friday (7/12).  It clobbered me for a few days.  Back now though.
 - Need to start writing this stuff up.  Outline for first set of blog posts
   - First post to introduce toy application and basic CI.  Scenario is moving from single developer to multiple developers.  Key points:
-    - This series is to demonstrate basic CI/CD - will not address cloud networking, TLS, security hardening (images, external security, intra-cluster security), monitoring/log management, database migration, database scaling, application features (this is a toy), in-depth helm or terraform, managed kubernetes (EKS, GKS, AKS), more advanced use of k8s
+    - This series is to demonstrate basic CI/CD - will not address cloud networking, TLS, security hardening (images, external security, intra-cluster security), monitoring/log management, database migration, database scaling, application features (this is a toy), in-depth helm or terraform, managed kubernetes (EKS, GKS, AKS), more advanced use of k8s, application resiliency (chaos engineering), SRE concepts beyond basic SLO
     - Necessity of scripted unit, integration, and system tests
     - Necessity of dev platform for onboarding new developers
     - Protected main and release* branches in git - brief intro to gitops, github recommended flow
@@ -34,6 +34,15 @@
     - Deployment into production environment as part of approving pull request into main branch
     - Summary of CI/CD steps from this and previous posts
     - Possible areas to look at next (refer back to list of things not covered from first post)
+- Follow-up series - security
+  - Important things I won't cover (but will mention as being important) - trusted base images, application-specific security, code scanning, development standards/best practices, cloud security
+  - Basic admin best practices (quote all k8s values, sanitize db queries, sanitize HTML special characters)
+  - Namespaces and k8s network policies
+  - Basic secrets management with Github Actions variables and k8s secrets (refer to Vault but don't talk about it)
+  - OPA for application-level security administration
+  - k8s RBAC - infrastructure (terraform, helm) accounts, service accounts
+  - Running containers as non-root user
+  - Service mesh and mTLS (and how this relates to the above individual practices)
 
 ## Tasks to incorporate somewhere
 - Update local dev env instructions to remove the old details.  I've added the new Make-based commands, but they are interspersed with all the old cruft.
