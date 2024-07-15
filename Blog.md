@@ -1,3 +1,40 @@
+## 2024-07-15
+- Got the shingles vaccine on Friday (7/12).  It clobbered me for a few days.  Back now though.
+- Need to start writing this stuff up.  Outline for first set of blog posts
+  - First post to introduce toy application and basic CI.  Scenario is moving from single developer to multiple developers.  Key points:
+    - This series is to demonstrate basic CI/CD - will not address cloud networking, TLS, security hardening (images, external security, intra-cluster security), monitoring/log management, database migration, database scaling, application features (this is a toy), in-depth helm or terraform, managed kubernetes (EKS, GKS, AKS), more advanced use of k8s
+    - Necessity of scripted unit, integration, and system tests
+    - Necessity of dev platform for onboarding new developers
+    - Protected main and release* branches in git - brief intro to gitops, github recommended flow
+    - What is CI/CD(elivery), what tools broadly are available, and that we will use Github Actions
+    - Use of pull request creation to hook in checks of unit, integration, and system tests
+    - Use of pull request approval to build and push tagged version of containers
+  - Second post focus on basic CD(elivery) with Helm
+    - Helm chart for deploying application
+    - Testing chart using testing template on local minikube environment (manual)
+    - Automate testing of helm chart and deployment in github action
+    - Unit test of helm chart
+  - Third post focus on building and tearing down cloud environment
+    - Introduce basic terraform script of AWS instance running minikube, use terraform to deploy chart (no publicly-accessible network yet)
+    - Manually triggered github Action, if test fails issue created, when issue closed environment automatically torn down
+    - Unit test of terraform script
+    - Deployment test added
+  - Fourth post on simulating many users
+    - Create user stimulus "app" as subchart
+    - Introduce monitoring and metrics with Prometheus
+    - Introduce idea of SLOs and using them to "score" the success of a release
+    - Load test added
+  - Fifth post on CD(eployment)
+    - Section on helm charts for upgrades vs. new installs
+    - Use of canary (rolling) deployment while monitoring SLOs
+    - Rollback of helm chart deployment
+    - Upgrade test added (most recent tagged release in main vs. most recent tagged release candidate in release branch)
+  - Sixth post to pull all together
+    - Run deployment, load, and upgrade tests as part of creating pull request into main branch
+    - Deployment into production environment as part of approving pull request into main branch
+    - Summary of CI/CD steps from this and previous posts
+    - Possible areas to look at next (refer back to list of things not covered from first post)
+
 ## Tasks to incorporate somewhere
 - Update local dev env instructions to remove the old details.  I've added the new Make-based commands, but they are interspersed with all the old cruft.
 - Slightly (not too much) enhance the selenium browser tests so they also explore some expected error cases, not just the main successful use case.
