@@ -1,8 +1,12 @@
+## 2024-07-20
+- Going to (finally) expand the Selenium tests to a proper load test.
+
 ## 2024-07-19
 - Spent a few days starting to write up the blog posts and my job search.  Trying to find a job is soul-crushing.  There has to be a better way.
 - Also did some Terraform tutorials.  Did a bunch related to deploying Docker.  Going to do the ones for AWS or GCP now.  Haven't decided which, maybe both.
+  - Ended up doing GCP.  Easier than I thought.  Learned a lot.
 
-0## 2024-07-15
+## 2024-07-15
 - Got the shingles vaccine on Friday (7/12).  It clobbered me for a few days.  Back now though.
 - Interesting things I ran across today
   - [Oh My zsh](https://github.com/ohmyzsh/ohmyzsh/wiki) - zsh with a bunch of plugins pre-installed
