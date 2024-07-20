@@ -564,7 +564,7 @@ This is run using selenium.
 Current procedure:
 - `make packages`
 - `make images`
-- `make start-images`
+- `make start-all`
 - `make init-postgres`
 - `make browser-test` runs the browser test
 - `make stop-images`
