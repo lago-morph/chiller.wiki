@@ -1,7 +1,8 @@
 ## 2024-07-21
 - Got build and test Action to run on pull request from anything into release* branch and from release* into main.  Lots of fighting with git and dealing with branches getting out of sync between remote and local git repositories.  Turned out it was because I was using squash merges, and that confused things mightily.  Especially when I squash merged main into my release branch.  Learned that I should have used rebase, rather than a merge.
 - Trying to figure out tagging and how to automatically tag a release or release candidate.  Haven't quite figured that out yet, especially in regards to having the docker container tagged properly.
-- Making the docker images used in the Actions a bit more optimized - pre-installing selenium and chromium in the browser test image, pre-installing the python packages needed as dependencies in the python runners.
+- Try making the docker images used in the Actions a bit more optimized - pre-installing selenium and chromium in the browser test image, pre-installing the python packages needed as dependencies in the python runners.
+  - Ugh, it looks like I can't do this without creating self-hosted GitHub runners.  I could sort of do this with Dagger.  Will look into that later.
 
 ## 2024-07-19
 - Spent a few days starting to write up the blog posts and my job search.  Trying to find a job is soul-crushing.  There has to be a better way.
