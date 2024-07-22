@@ -39,6 +39,7 @@ And of course, after beating my head against the wall trying to get the damn das
 ```
 kubectl port-forward --address=192.168.88.130 svc/chiller-frontend 8080:80
 ```
+- Get rid of cluster with `terraform destroy`.  Will this work?  I may need to update and allow to be destroyed first...
 
 
 
