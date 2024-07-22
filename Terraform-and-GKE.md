@@ -17,5 +17,23 @@
   - Need to install a kubectl plugin so it can use the GKE credentials I'll be downloading.  Done with `sudo apt-get install google-cloud-cli-gke-gcloud-auth-plugin`
   - Use the modified (using zone instead of region) command from the tutorial, run `gcloud container clusters get-credentials $(terraform output -raw kubernetes_cluster_name) --zone $(terraform output -raw zone)`
 - And it is live.  `kubectl get all -A` shows that there is a lot of stuff already there.
+- Turns out that GKE has a [managed Prometheus](https://cloud.google.com/stackdriver/docs/managed-prometheus?hl=en) service.  I'm thinking that I want to install Prometheus and Grafana myself to learn about how to configure it and use it to determine the health of the application.  If I use the managed service, I'll only know how to deal with it on a GKE cluster.
+- Continue following the tutorial to get the dashboard installed and working.
+  - run `kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.7.0/aio/deploy/recommended.yaml`
+  - Unfortunately, that was not the right thing to do.  So I get to undo it.  Run the same thing, but replace "apply" with "delete".
+  - run `kubectl delete -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.7.0/aio/deploy/recommended.yaml`
+  - One is supposed to use a helm install for current versions of dashboard.  See [the documentation](https://kubernetes.io/docs/tasks/access-application-cluster/web-ui-dashboard/).  
+```
+helm repo add kubernetes-dashboard https://kubernetes.github.io/dashboard/
+helm upgrade --install kubernetes-dashboard kubernetes-dashboard/kubernetes-dashboard --create-namespace --namespace kubernetes-dashboard
+kubectl -n kubernetes-dashboard port-forward --address=192.168.88.130 svc/kubernetes-dashboard-web 8001:8000
+```
+Now a web browser at `192.168.88.130:8001` gives me the dashboard page (it wants a bearer token to authenticate).  Now create a service account and get the bearer token from it
+```
+kubectl apply -f kubernetes-dashboard-admin.rbac.yaml
+kubectl -n kube-system describe secret $(kubectl -n kube-system get secret | grep service-controller-token | awk '{print $1}')
+```
+Copy and paste the big-ass token into the web page.  And it doesn't work.  Apparently you can't do this if you are using http.  And the service I port-forwarded only supports http.  And if I forward the service that DOES support https, kubernetes-dashboard-kong-proxy, then the connection breaks when I try to connect.  I tried upgrading it, enabling nginx, and it didn't break, but then I get a 404 not found.  Going to just move on to my own app for this.
+
 
 
