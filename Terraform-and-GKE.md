@@ -39,7 +39,7 @@ And of course, after beating my head against the wall trying to get the damn das
 ```
 kubectl port-forward --address=192.168.88.130 svc/chiller-frontend 8080:80
 ```
-- Get rid of cluster with `terraform destroy`.  Will this work?  I may need to update and allow to be destroyed first...
+- Get rid of cluster with `terraform destroy`.  Will this work?  I may need to update and allow to be destroyed first...  No I don't have to worry.  For version 5.0+ of the provider I have to set `deletion_protection = false` in the container cluster resource.  But the tutorial files I started with pinned the version at 4.x something.  Looks like it takes a long time to destroy a cluster too.
 
 
 
