@@ -6,6 +6,7 @@
     - [Kubernetes monitoring with Prometheus](https://sysdig.com/blog/kubernetes-monitoring-prometheus/)
   - Github repository for [kube-prometheus](https://github.com/prometheus-operator/kube-prometheus), a set of config files to do something similar, a bit dated
 - For later, the [collection of tutorials](https://developer.hashicorp.com/terraform/tutorials/certification-associate-tutorials-003) at Hashicorp recommended for their certification, plus an additional set of [resources to study](https://developer.hashicorp.com/terraform/tutorials/certification-003/associate-study-003) also from Hashicorp
+- Also for later, a blog post about [deploying a Kubernetes cluster with Vagrant](https://devopscube.com/kubernetes-cluster-vagrant/).  That's something I explored early on but didn't end up pursuing.  
 
 ## 2024-07-21
 - Got build and test Action to run on pull request from anything into release* branch and from release* into main.  Lots of fighting with git and dealing with branches getting out of sync between remote and local git repositories.  Turned out it was because I was using squash merges, and that confused things mightily.  Especially when I squash merged main into my release branch.  Learned that I should have used rebase, rather than a merge.
