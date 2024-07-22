@@ -1,9 +1,23 @@
 ## 2024-07-21
 - Got build and test Action to run on pull request from anything into release* branch and from release* into main.  Lots of fighting with git and dealing with branches getting out of sync between remote and local git repositories.  Turned out it was because I was using squash merges, and that confused things mightily.  Especially when I squash merged main into my release branch.  Learned that I should have used rebase, rather than a merge.
 - Trying to figure out tagging and how to automatically tag a release or release candidate.  Haven't quite figured that out yet, especially in regards to having the docker container tagged properly.
+  - One approach is to have an Action create a tag when a pull request is merged.  Then another action that, when a tag is created, to build the relevant docker images (again...) with the tag that is assigned.
+  - Another approach is for the build_and_test Action to somehow add the hash used to tag the in-progress images created for integration testing.  Then when the pull request is merged, an Action grabs that hash, and adds the appropriate tag to the already-built-and-uploaded images in ghcr.
 - Try making the docker images used in the Actions a bit more optimized - pre-installing selenium and chromium in the browser test image, pre-installing the python packages needed as dependencies in the python runners.
   - Ugh, it looks like I can't do this without creating self-hosted GitHub runners.  I could sort of do this with Dagger.  Will look into that later.
-
+- Created new directory in github repo, "load".  Created some classes to make it easier to navigate the web application with Selenium.  Will be able to use these classes for both load testing and refactoring the browser test currently in the frontend directory.
+- TODO for deployment testing
+  - build a docker image with load test program (maybe running multiple instances per container, parameterized by an environment variable)
+  - look at liveness probes for the Helm config (specifically the postgres instance) so that I can do an automated test there
+  - in the templates/test directory of the Helm chart create a load testing pod, run it a specific number of times, verify no errors (logs?)
+  - create tf script to instantiate GKE cluster, install Helm chart, check for success of Helm test pod, then tear down and get test log to me somehow
+  - create github Action that takes the above tf script, and triggers it on demand using the containers associated with the latest tag in the branch (for release* only)
+- TODO for CI
+  - Figure out how to, on pull-request merge, automatically create tag in github branch and apply that tag to docker containers built for that pull request.  This is needed both for release* branches and main (though the tag names will be different)
+- TODO for load testing
+  - Figure out how to extract basic metrics from Prometheus on minikube
+  - Figure out how to install Prometheus using tf on a GKE cluster
+  - Write tf script that deploys app to new GKE cluster, instantiates n load generators, grabs statistics, then tears it down while delivering test report at end
 ## 2024-07-19
 - Spent a few days starting to write up the blog posts and my job search.  Trying to find a job is soul-crushing.  There has to be a better way.
 - Also did some Terraform tutorials.  Did a bunch related to deploying Docker.  Going to do the ones for AWS or GCP now.  Haven't decided which, maybe both.
