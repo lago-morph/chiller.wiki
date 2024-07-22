@@ -35,5 +35,12 @@ kubectl -n kube-system describe secret $(kubectl -n kube-system get secret | gre
 ```
 Copy and paste the big-ass token into the web page.  And it doesn't work.  Apparently you can't do this if you are using http.  And the service I port-forwarded only supports http.  And if I forward the service that DOES support https, kubernetes-dashboard-kong-proxy, then the connection breaks when I try to connect.  I tried upgrading it, enabling nginx, and it didn't break, but then I get a 404 not found.  Going to just move on to my own app for this.
 
+And of course, after beating my head against the wall trying to get the damn dashboard to work, I deployed the Watch and Chill app and it worked first time, no problems.  Just had to port-forward to my local machine so I can get to it:
+```
+kubectl port-forward --address=192.168.88.130 svc/chiller-frontend 8080:80
+```
+
+
+
 
 
