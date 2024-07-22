@@ -1,5 +1,5 @@
 ## 2024-07-22
-- Working on terraform script to create GKE cluster, install app with helm chart, install prometheus and grafana, run load test, then tear everything down.
+- Working on terraform script to create GKE cluster, install app with helm chart, install prometheus and grafana, run load test, then tear everything down.  Taking more detailed notes on [this wiki page](https://github.com/lago-morph/chiller/wiki/Terraform-and-GKE).
   - Useful blog posts 
     - [How to Set Up Prometheus Monitoring on Kubernetes Cluster](https://devopscube.com/setup-prometheus-monitoring-on-kubernetes/)
     - [How To Setup Kube State Metrics on Kubernetes](https://devopscube.com/setup-kube-state-metrics/)
