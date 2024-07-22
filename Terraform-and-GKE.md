@@ -10,9 +10,12 @@
 - Set the gcloud project (and quota-project) with `gcloud config set project chiller-load-test` and `gcloud auth application-default set-quota-project chiller-load-test`.
 - `terraform apply` to set up initial GKE cluster.  This takes a while (10 minutes)
   - Had do edit gke.tf to set the proper version prefix for the Kubernetes version.  It looks like Google considers Kubernetes 1.29.x to be "stable", and you have to go to the "rapid" release channel to get 1.30.x.  I'll stick to 1.29.x for now, as there are no particular features I need from 1.30.
-  - Had to add a variable, "zone".  I want a zonal cluster (all nodes in one gcloud zone), but some resources are based on regions.  So add another tf variable for this
+  - Had to add a variable, "zone".  I want a zonal cluster (all nodes in one gcloud zone), but some resources are based on regions.  So add another tf variable for this.  Both the container cluster and node pool have to have the location updated (I found out about the second one after waiting 10 minutes...).
+- Interestingly, when it errored out on the node pool, it did not roll back the creation of the vpc or the container cluster.  I don't know if that is a bug or a feature...
 - I need to import credentials so I can use `kubectl` on my local machine.  This also demonstrates using the terraform outputs as inputs to another command, which I quite like.  
   - First, the terraform outputs have to be modified to add the zone variable that I defined above.  Do that and run `terraform apply` again (won't take 10 minutes this time I hope)
-  - Then, use the modified (using zone instead of region) command from the tutorial, run `gcloud container clusters get-credentials $(terraform output -raw kubernetes_cluster_name) --zone $(terraform output -raw zone)`
+  - Need to install a kubectl plugin so it can use the GKE credentials I'll be downloading.  Done with `sudo apt-get install google-cloud-cli-gke-gcloud-auth-plugin`
+  - Use the modified (using zone instead of region) command from the tutorial, run `gcloud container clusters get-credentials $(terraform output -raw kubernetes_cluster_name) --zone $(terraform output -raw zone)`
+- And it is live.  `kubectl get all -A` shows that there is a lot of stuff already there.
 
 
