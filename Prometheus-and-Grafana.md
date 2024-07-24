@@ -4,7 +4,13 @@ git clone https://github.com/prometheus-operator/kube-prometheus/ kube-prometheu
 cd kube-prometheus
 
 # Start a 1.28 version of k8s with minikube with some specific command-line arguments
-minikube delete && minikube start --kubernetes-version=v1.28.0 --memory=5g --bootstrapper=kubeadm --extra-config=kubelet.authentication-token-webhook=true --extra-config=kubelet.authorization-mode=Webhook --extra-config=scheduler.bind-address=0.0.0.0 --extra-config=controller-manager.bind-address=0.0.0.0
+minikube delete && \
+    minikube start --kubernetes-version=v1.28.0 --memory=5g --bootstrapper=kubeadm \
+    --extra-config=kubelet.authentication-token-webhook=true \
+    --extra-config=kubelet.authorization-mode=Webhook \
+    --extra-config=scheduler.bind-address=0.0.0.0 \
+    --extra-config=controller-manager.bind-address=0.0.0.0
+
 # Apply the manifests in a couple of steps to avoid race conditions during startup
 kubectl apply --server-side -f manifests/setup
 kubectl wait \
@@ -21,4 +27,11 @@ kubectl -n monitoring port-forward --address=192.168.88.130 svc/alertmanager-mai
 kubectl port-forward -n monitoring --address=192.168.88.130 svc/prometheus-k8s 9090
 ```
 
-    - Note, used 1.28 because the compatibility matrix stopped there.  Will check out 1.29 and maybe 1.30 later.  GKE considers 1.29 the stable release, but you can specify 1.28 too, so if there are compatibility issues either I'll fix them (and contribute changes back to project) or I'll just sit at 1.28
+- I used Kubernetes v1.28 because the compatibility matrix for [kube-prometheus](https://github.com/prometheus-operator/kube-prometheus/) stopped there.  Will check out 1.29 and maybe 1.30 later.  GKE considers 1.29 the stable release, but you can specify 1.28 too, so if there are compatibility issues either I'll fix them (and contribute changes back to project) or I'll just sit at 1.28
+
+- There are an almost-overwhelming number of pre-defined dashboards in Grafana.  None of the ones I've looked at so far is particularly useful.  Part of that is probably that I have no application deployed.
+
+- What do I want to monitor?  Probably the database, CPU and memory usage on node VMs (k8s is usually configured without swap so out of memory is very bad), 4xx and 5xx errors from the chiller_frontend and chiller_api pods, and stats on latency for outside web requests through the application, by API call.  This last one I'll use later for the deployment testing and rollout health monitoring (easy to "break" by adding a sleep somewhere).
+  - Let's focus on 4xx and 5xx errors first.  There are two places this might come from, the service associated with them or the gunicorn WSGI server that is hosting the Flask applications in my pods.  gunicorn provides (instrumentation)[https://docs.gunicorn.org/en/stable/instrumentation.html] using [StatsD](https://github.com/statsd/statsd).  StatsD is a push protocol, whereas Prometheus does pulls.  So you have to use some sort of adapter.  Luckily, Prometheus already has such a beast, the [statsd_exporter](https://github.com/prometheus/statsd_exporter).  This can be run standalone, or as a sidecar in each pod.  The sidecar seems easier - each pod that uses gunicorn simply runs a second container in the same pod that collects the StatsD stream, and exposes a /metrics endpoint on the same IP as the pod for Prometheus to scrape.  This isn't unusual - as a matter of fact this is how the k8s networking plugins work - they have their own container running in each pod dealing with networking.
+
+I kind of followed [this tutorial](https://medium.com/@damianmyerscough/monitoring-gunicorn-with-prometheus-789954150069) to see how this works.
