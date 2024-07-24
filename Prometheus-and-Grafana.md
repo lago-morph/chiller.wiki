@@ -1,3 +1,4 @@
+# Getting things running
 ```
 # clone the git repository 
 git clone https://github.com/prometheus-operator/kube-prometheus/ kube-prometheus
@@ -30,6 +31,7 @@ kubectl port-forward -n monitoring --address=192.168.88.130 svc/prometheus-k8s 9
 
 - I used Kubernetes v1.28 because the compatibility matrix for [kube-prometheus](https://github.com/prometheus-operator/kube-prometheus/) stopped there.  Will check out 1.29 and maybe 1.30 later.  GKE considers 1.29 the stable release, but you can specify 1.28 too, so if there are compatibility issues either I'll fix them (and contribute changes back to project) or I'll just sit at 1.28
 
+# What next
 - There are an almost-overwhelming number of pre-defined dashboards in Grafana.  None of the ones I've looked at so far is particularly useful.  Part of that is probably that I have no application deployed.
 
 - What do I want to monitor?  Probably the database, CPU and memory usage on node VMs (k8s is usually configured without swap so out of memory is very bad), 4xx and 5xx errors from the chiller_frontend and chiller_api pods, and stats on latency for outside web requests through the application, by API call.  This last one I'll use later for the deployment testing and rollout health monitoring (easy to "break" by adding a sleep somewhere).
@@ -37,3 +39,26 @@ kubectl port-forward -n monitoring --address=192.168.88.130 svc/prometheus-k8s 9
 
 I kind of followed [this tutorial](https://medium.com/@damianmyerscough/monitoring-gunicorn-with-prometheus-789954150069) to see how this works.  That tutorial is for docker, so I had to adapt it a bit to run on k8s.  Argh.  Unfortunately, sidecars are a beta feature of k8s starting with 1.29.  So, not doing that I guess.  I guess I'll have an exporter pod running or something.
   - Update, SidecarContainers is an alpha feature on 1.28.  It is enabled using a [feature gate](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/).  I need to restart minikube with the feature gate enabled.  I'll update the instructions above so this happens.  We can verify the feature gate works with `kubectl -n kube-system describe pod kube-apiserver-minikube | grep Sidecar`.
+
+# Sidecar containers
+This simple example shows how sidecar containers work.  We create a pod with two containers.  One is nginx, which is serving on port 80.  But we don't expose that port on the pod.  We have a second container running socat, which is a really cool general-purpose forwarding utility.  It listens on port 9011 (which we do expose), and whenever a request is received, it queries localhost:80.  And it works :-)  This is a modified version of an example from [here](https://www.redhat.com/sysadmin/getting-started-socat).
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: nginx
+  name: nginx
+spec:
+  containers:
+  - image: nginx
+    name: nginx
+  - image: alpine/socat
+    name: socat
+    ports:
+      - containerPort: 9011
+    command: ["socat"]
+    args: ["-v", "TCP4-LISTEN:9011", "TCP4:localhost:80"]
+```
+
+
