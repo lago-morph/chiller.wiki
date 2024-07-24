@@ -1,3 +1,6 @@
+## [July 2024](https://github.com/lago-morph/chiller/wiki/Blog-2024-07)
+
+
 ## 2024-07-25
 - Got prometheus + grafana running on minikube.  It was easier than expected due to the amazing [kube-prometheus](https://github.com/prometheus-operator/kube-prometheus/) project.  Details [here](https://github.com/lago-morph/chiller/wiki/Prometheus-and-Grafana)
   - Initial setup is just a small part of making this stack useful.  Need to identify the k8s metrics I care about, instrument my application (if desired), and set up appropriate dashboards in Grafana.  That's next.  
