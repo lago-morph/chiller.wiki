@@ -4,7 +4,7 @@
   - Tried using the selenium/standalone-chrome image.  It had chromium and chromedriver installed in non-standard places.  I struggled some with the Selenium docs to try to point to the right place, and just got frustrated.
   - Turned to debian as an alternative and that finally got me there.  Built the image from debian:bookworm, installed chromium and chrome-driver.  It didn't work initially because the session was running as root.  Google helped me find the arguments `--disable-sandbox` and `--disable-dev-shm-usage`.  Adding these to the chrome options (and changing the browser path from `/usr/bin/chromium-browser` to `/usr/bin/chromium` fixed it all up and it works now.
 - Tomorrow I'll start getting Prometheus + Grafana working so I can watch the application with simulated load
-- I also want to figure out how to use the Google container registry (gcr.io) instead of the GitHub one (ghcr.io) for build artifacts
+- I also want to figure out how to use the Google container registry (gcr.io) instead of the GitHub one (ghcr.io) for build artifacts.  [This documentation](https://cloud.google.com/artifact-registry/docs/docker/pushing-and-pulling) should help.
 - Once I get this working I'll go back to the issue with automatically tagging things in the release* and main branches when a pull request is merged.  Just needed to get away from working with github Actions for a few days since they are so frustrating to debug due to the time it takes for them to run
 
 ## 2024-07-23
