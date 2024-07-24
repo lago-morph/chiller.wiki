@@ -1,3 +1,17 @@
+## 2024-07-24
+- Took a few hours to get a docker image that runs the selenium scripted tests.  Was not as straightforward as it could have been
+  - Started with an Ubuntu image.  Unfortunately, Ubuntu's standard images for chrome-browser use their "snap" feature, which does not play well inside a docker container.  Didn't want to mess with other people's contributed packages.
+  - Tried using the selenium/standalone-chrome image.  It had chromium and chromedriver installed in non-standard places.  I struggled some with the Selenium docs to try to point to the right place, and just got frustrated.
+  - Turned to debian as an alternative and that finally got me there.  Built the image from debian:bookworm, installed chromium and chrome-driver.  It didn't work initially because the session was running as root.  Google helped me find the arguments `--disable-sandbox` and `--disable-dev-shm-usage`.  Adding these to the chrome options (and changing the browser path from `/usr/bin/chromium-browser` to `/usr/bin/chromium` fixed it all up and it works now.
+- Tomorrow I'll start getting Prometheus + Grafana working so I can watch the application with simulated load
+- I also want to figure out how to use the Google container registry (gcr.io) instead of the GitHub one (ghcr.io) for build artifacts
+- Once I get this working I'll go back to the issue with automatically tagging things in the release* and main branches when a pull request is merged.  Just needed to get away from working with github Actions for a few days since they are so frustrating to debug due to the time it takes for them to run
+
+## 2024-07-23
+- Broke out the Selenium scripting into some classes, one for the session with Selenium, one for a session with the application
+- Got the tests running both with my Linux machine chromedriver installation and with a docker image `selenium/standalone-chrome` that listens on port 4444 for remote web driver calls
+- Want to build an image that includes my tests that I can just drop into a kubernetes install and have it run continuously
+
 ## 2024-07-22
 - Working on terraform script to create GKE cluster, install app with helm chart, install prometheus and grafana, run load test, then tear everything down.  Taking more detailed notes on [this wiki page](https://github.com/lago-morph/chiller/wiki/Terraform-and-GKE).
   - Useful blog posts 
