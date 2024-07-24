@@ -60,5 +60,14 @@ spec:
     command: ["socat"]
     args: ["-v", "TCP4-LISTEN:9011", "TCP4:localhost:80"]
 ```
+# Modifying Helm chart
+Trying to modify the helm chart to do two things:
+- take the image information as an argument or something
+- use the sidecar
 
+## Image changed in command line
+This isn't easy in Helm without messing around with how I structured my values.yaml file.  Basically, Helm wants you to override simple config values, not things that are nested inside lists.  You can do it but its fragile because you don't reference collection elements by name, you do it by number, and that just makes everything fragile.  I have to just know that my api config is the first one in my list of deployments, and reference it as Deployment[0] instead of Deployment["api"].
+Anyway, there are two ways to handle this (that aren't janky and tedious):
+- Use Kustomize as a post-renderer for Helm.  This is actually reallly slick.  See [this blog post](https://trstringer.com/helm-kustomize/) for an example.
+- Use Helmfile.  This is probably overkill for now.  I will come back to this.
 
