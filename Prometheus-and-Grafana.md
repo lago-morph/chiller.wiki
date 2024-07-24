@@ -4,8 +4,8 @@ git clone https://github.com/prometheus-operator/kube-prometheus/ kube-prometheu
 cd kube-prometheus
 
 # Start a 1.28 version of k8s with minikube with some specific command-line arguments
-minikube delete && \
-    minikube start --kubernetes-version=v1.28.0 --memory=5g --bootstrapper=kubeadm \
+minikube delete
+minikube start --kubernetes-version=v1.28.12 --memory=5g --bootstrapper=kubeadm \
     --extra-config=kubelet.authentication-token-webhook=true \
     --extra-config=kubelet.authorization-mode=Webhook \
     --extra-config=scheduler.bind-address=0.0.0.0 \
