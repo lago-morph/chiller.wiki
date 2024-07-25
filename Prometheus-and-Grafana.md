@@ -208,3 +208,5 @@ spec:
       name: chiller-frontend-sc
 ```
 I can see that something is happening because in the Prometheus web UI I see something in status/targets and status/configuration.  But it isn't detecting the endpoints correctly, and the documentation is kind of light on how to actually configure things.  Argh.
+
+This actually ended up working.  There was an old version of this sitting in the monitoring namespace.  When I deleted both of them, then recreated this one in default, it picked it up.  Took a few minutes though.
