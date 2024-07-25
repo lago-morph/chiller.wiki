@@ -103,7 +103,7 @@ The helm command to install while using the kustomization was:
 ```
  helm install chiller ./chiller --post-renderer ./kust.sh
 ```
-
+# Metrics sidecar
 Now I need to add the sidecar.  I guess I could make that an option configured through the `values.yaml` file.
 
 Will need a configmap to hold the mappings between StatsD and Prometheus event formats.  Here is one to start with, from [this](https://medium.com/@damianmyerscough/monitoring-gunicorn-with-prometheus-789954150069) article.
