@@ -126,24 +126,79 @@ data:
 Will need to map that into a container running in a pod.  We need the following arguments:
 ```
 containerPort:9202
-arg: "-statsd.mapping-config=/statsd/statsd.conf"
+arg: "--statsd.mapping-config=/statsd/statsd.conf"
 ```
 I can see the defaults for the thing running in the container based on [this file](https://github.com/prometheus/statsd_exporter/blob/master/main.go#L255) where the parameters are set for the statsd-exporter.  There is also a Dockerfile in this repo that shows how the container is structured.  It is pretty simple.
 
-I'm going to have to spend some time figuring out what the indentation looks like.
+This is what it all ended up looking like with prototype .yaml files.  I'll stick with those until I get prometheus and grafana configured, then I'll see about modifying the Helm chart.
+
+`frontend-sc-deployment.yaml`:
 ```
-  volumes:
-  - name: statsd-conf-volume
-    configMap:
-      name: statsd-conf
-  containers:
-  - name: statsd-mapping
-    image: prom/statsd-mapping
-    args:
-    - "-statsd.mapping-config=/statsd/conf/statsd.conf"
-    ports:
-      containerPort: 9102
-    volumeMounts:
-    - name: config-volume
-      mountPath: /statsd/conf/
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: chiller-frontend-sc
+  name: chiller-frontend-sc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chiller-frontend-sc
+  template:
+    metadata:
+      labels:
+        app: chiller-frontend-sc
+      name: chiller-frontend-sc
+    spec:
+      volumes:
+      - name: statsd-conf-volume
+        configMap:
+          name: statsd-conf
+      containers:
+      - image: ttl.sh/af2218b3-4508-4511-9635-b8ca5e622e59:latest
+        name: chiller-frontend
+        env:
+        - name: CHILLER_HOST
+          value: "chiller-api"
+      - name: statsd-exporter
+        image: prom/statsd-exporter
+        args:
+        - "--statsd.mapping-config=/statsd/statsd.conf"
+        ports:
+        - containerPort: 9102
+        volumeMounts:
+        - name: statsd-conf-volume
+          mountPath: /statsd
+```
+Then a couple of service files
+
+`frontend-sc-service.yaml`:
+```
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: chiller-frontend-sc
+  name: chiller-frontend-sc
+spec:
+  ports:
+  - port: 80
+  selector:
+    app: chiller-frontend-sc
+```
+
+`frontend-sc-prom-svc.yaml`:
+```
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: chiller-frontend-sc-prom
+  name: chiller-frontend-sc-prom
+spec:
+  ports:
+  - port: 9102
+  selector:
+    app: chiller-frontend-sc
 ```
