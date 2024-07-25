@@ -71,3 +71,38 @@ Anyway, there are two ways to handle this (that aren't janky and tedious):
 - Use Kustomize as a post-renderer for Helm.  This is actually reallly slick.  See [this blog post](https://trstringer.com/helm-kustomize/) for an example.
 - Use Helmfile.  This is probably overkill for now.  I will come back to this.
 
+Figured out how to do this.  Used `kustomize`.  I had some very strange behavior getting this to work that just "went away", and I don't know why.  I'm wondering if there was a control character in my shell script I was using for post-rendering.  Dunno.
+
+In the `~/chiller/helm` directory, created a couple of files:
+kustomization.yaml:
+```
+images:
+- name: ghcr.io/lago-morph/chiller_api
+  newName: ttl.sh/59c3aefe-d5e9-4086-b02d-fa62b65c0eb8
+  newTag: latest
+- name: ghcr.io/lago-morph/chiller_frontend
+  newName: ttl.sh/af2218b3-4508-4511-9635-b8ca5e622e59
+  newTag: latest
+
+resources:
+- resources.yaml
+```
+The image names correspond to the random names I used while uploading to ttl.sh.
+
+kust.sh
+```
+#!/bin/bash
+cat > resources.yaml
+kubectl kustomize
+rm resources.yaml
+```
+Then if I invoke helm using kust.sh as a post-renderer, it substitutes in the different image name/tag.  This took way longer than it should of due to an error that I couldn't find, then suddenly just went away.  Probably a hidden character somewhere.
+
+The helm command to install while using the kustomization was:
+```
+ helm install chiller ./chiller --post-renderer ./kust.sh
+```
+
+Now I need to add the sidecar.  I guess I could make that an option configured through the `values.yaml` file.
+
+
