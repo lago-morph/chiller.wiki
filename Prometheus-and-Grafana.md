@@ -111,7 +111,7 @@ Will need a configmap to hold the mappings between StatsD and Prometheus event f
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: statsd-conf-config
+  name: statsd-conf
 data:
   statsd.conf: |
     mappings:
@@ -130,3 +130,20 @@ arg: "-statsd.mapping-config=/statsd/statsd.conf"
 ```
 I can see the defaults for the thing running in the container based on [this file](https://github.com/prometheus/statsd_exporter/blob/master/main.go#L255) where the parameters are set for the statsd-exporter.  There is also a Dockerfile in this repo that shows how the container is structured.  It is pretty simple.
 
+I'm going to have to spend some time figuring out what the indentation looks like.
+```
+  volumes:
+  - name: statsd-conf-volume
+    configMap:
+      name: statsd-conf
+  containers:
+  - name: statsd-mapping
+    image: prom/statsd-mapping
+    args:
+    - "-statsd.mapping-config=/statsd/conf/statsd.conf"
+    ports:
+      containerPort: 9102
+    volumeMounts:
+    - name: config-volume
+      mountPath: /statsd/conf/
+```
