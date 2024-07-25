@@ -171,7 +171,7 @@ spec:
         - name: statsd-conf-volume
           mountPath: /statsd
 ```
-Then a couple of service files
+Then a service file
 
 `frontend-sc-service.yaml`:
 ```
@@ -184,21 +184,27 @@ metadata:
 spec:
   ports:
   - port: 80
+    name: http
+  - port: 9102
+    name: prom
   selector:
     app: chiller-frontend-sc
 ```
-
-`frontend-sc-prom-svc.yaml`:
+I tried creating a CRD for Prometheus Operator like so - but it doesn't seem to work
 ```
-apiVersion: v1
-kind: Service
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
 metadata:
   labels:
-    app: chiller-frontend-sc-prom
-  name: chiller-frontend-sc-prom
+    name: chiller-frontend-sc
+  name: chiller-frontend-sc
+  namespace: default
 spec:
-  ports:
-  - port: 9102
+  endpoints:
+  - interval: 15s
+    port: prom
   selector:
-    app: chiller-frontend-sc
+    matchLabels:
+      name: chiller-frontend-sc
 ```
+I can see that something is happening because in the Prometheus web UI I see something in status/targets and status/configuration.  But it isn't detecting the endpoints correctly, and the documentation is kind of light on how to actually configure things.  Argh.
