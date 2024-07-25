@@ -212,3 +212,5 @@ I can see that something is happening because in the Prometheus web UI I see som
 This actually ended up working.  There was an old version of this sitting in the monitoring namespace.  When I deleted both of them, then recreated this one in default, it picked it up.  Took a few minutes though.
 
 It is getting the stats that I didn't aggregate using the configmap.  Will need to diagnose that.  Probably a mismatch with the job name.  Late though, will look at it tomorrow.
+
+Note that there is another CRD called a [ScrapeConfig](https://github.com/prometheus-operator/prometheus-operator/blob/main/Documentation/user-guides/scrapeconfig.md) that allows you to more-or-less directly configure Prometheus without going through all the autodiscovery stuff.  The autodiscovery stuff is very powerful, but the learning curve is pretty extreme.  In the short term it might be a shortcut to getting the few metrics I want to work with going and showing up in Grafana.
