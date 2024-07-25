@@ -74,7 +74,8 @@ Anyway, there are two ways to handle this (that aren't janky and tedious):
 Figured out how to do this.  Used `kustomize`.  I had some very strange behavior getting this to work that just "went away", and I don't know why.  I'm wondering if there was a control character in my shell script I was using for post-rendering.  Dunno.
 
 In the `~/chiller/helm` directory, created a couple of files:
-kustomization.yaml:
+
+`kustomization.yaml`:
 ```
 images:
 - name: ghcr.io/lago-morph/chiller_api
@@ -89,7 +90,7 @@ resources:
 ```
 The image names correspond to the random names I used while uploading to ttl.sh.
 
-kust.sh
+`kust.sh`
 ```
 #!/bin/bash
 cat > resources.yaml
@@ -105,4 +106,27 @@ The helm command to install while using the kustomization was:
 
 Now I need to add the sidecar.  I guess I could make that an option configured through the `values.yaml` file.
 
+Will need a configmap to hold the mappings between StatsD and Prometheus event formats.  Here is one to start with, from [this](https://medium.com/@damianmyerscough/monitoring-gunicorn-with-prometheus-789954150069) article.
+```
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: statsd-conf-config
+data:
+  statsd.conf: |
+    mappings:
+      - match: chiller.*.gunicorn.request.status.*
+        help: "http response code"
+        name: "http_response_code"
+        labels:
+          component: "$1"
+          status: "$2"
+          job: "chiller_${1}_gunicorn_response_code"
+```
+Will need to map that into a container running in a pod.  We need the following arguments:
+```
+containerPort:9202
+arg: "-statsd.mapping-config=/statsd/statsd.conf"
+```
+I can see the defaults for the thing running in the container based on [this file](https://github.com/prometheus/statsd_exporter/blob/master/main.go#L255) where the parameters are set for the statsd-exporter.  There is also a Dockerfile in this repo that shows how the container is structured.  It is pretty simple.
 
