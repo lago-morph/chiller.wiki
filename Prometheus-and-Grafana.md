@@ -214,3 +214,23 @@ This actually ended up working.  There was an old version of this sitting in the
 I initially thought it wasn't getting the stats that were modified with the configmap for the frontend-sc service.  It turns out it just had a name I needed to search more diligently to find.  The ones not filtered are called "chiller_*".  This one is just called "http_response_code".  The data I need is there.
 
 Note that there is another CRD called a [ScrapeConfig](https://github.com/prometheus-operator/prometheus-operator/blob/main/Documentation/user-guides/scrapeconfig.md) that allows you to more-or-less directly configure Prometheus without going through all the autodiscovery stuff.  The autodiscovery stuff is very powerful, but the learning curve is pretty extreme.  In the short term it might be a shortcut to getting the few metrics I want to work with going and showing up in Grafana.
+
+Got a couple of dashboards working in Grafana.  First, created a load test deployment, and got that working so a load test pod is constantly creating a user, then logging in and adding 4 movies, then logging off and doing that 9 more times, then it starts again (after a random wait of 0-30 seconds).  Had 6 of these running.  The dashboards I have show the rate of requests served by the frontend (by http response code), and the 50%, 90% and 99% response time for each request going through the frontend.
+
+Here are some snippets from the two graphs (most of the JSON is removed)
+```
+          "expr": "sum by(service, quantile) (chiller_frontend_gunicorn_request_duration{service=\"chiller-frontend-sc\"})",
+          "legendFormat": "quantile={{quantile}}",
+        }
+      ],
+      "title": "Response time through frontend",
+      "type": "timeseries"
+```
+```
+
+          "expr": "sum by(service, status) (rate(http_response_code{component=\"frontend\"}[$__rate_interval]))",
+        }
+      ],
+      "title": "Request rate",
+      "type": "timeseries"
+```
