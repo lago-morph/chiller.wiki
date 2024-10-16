@@ -1,3 +1,7 @@
+# Deprecated
+**Please see the appropriate entry in [chiller-doc](https://github.com/lago-morph/chiller-doc/application.md).  This page is no longer maintained.**
+
+
 This will be a living document.  The idea is to initially have a very minimal application.  Until M is able to spend more time on this, the application will be written in Python using Flask.
 
 ## Application structure
