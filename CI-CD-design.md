@@ -1,5 +1,5 @@
 # Deprecated
-**Please see [chiller-doc/cicd_overview.md](https://github.com/lago-morph/chiller-doc/cicd_overview.md).  This page is no longer maintained.**
+**Please see [chiller-doc/cicd_overview.md](https://github.com/lago-morph/chiller-doc/blob/main/cicd_overview.md).  This page is no longer maintained.**
 
 ***
 
