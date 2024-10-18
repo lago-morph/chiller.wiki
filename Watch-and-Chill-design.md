@@ -1,5 +1,5 @@
 # Deprecated
-**Please see [chiller-doc/application.md](https://github.com/lago-morph/blob/main/chiller-doc/application.md).  This page is no longer maintained.**
+**Please see [chiller-doc/application.md](https://github.com/lago-morph/chiller-doc/blob/main/application.md).  This page is no longer maintained.**
 
 ***
 
