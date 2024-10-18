@@ -1,3 +1,8 @@
+# Deprecated
+**Please see [chiller-doc/cicd_overview.md](https://github.com/lago-morph/chiller-doc/cicd_overview.md).  This page is no longer maintained.**
+
+***
+
 # Overview
 Automated CI/CD will be handled by using GitHub Actions.  We will handle:
 - Continuous integration (check that automated unit and integration tests are successful)
