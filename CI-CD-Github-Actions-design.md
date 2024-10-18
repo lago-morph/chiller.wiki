@@ -1,5 +1,5 @@
 # Deprecated
-**Please see [chiller-doc/ci.md](https://github.com/lago-morph/chiller-doc/blob/main/ci.md), [chiller-doc/cdel.md](https://github.com/lago-morph/chiller-doc/blob/main/cdel.md) and [chiller-doc/cdep.md](https://github.com/lago-morph/chiller-doc/blob/main/cidep.md).  This page is no longer maintained.**
+**Please see [chiller-doc/ci.md](https://github.com/lago-morph/chiller-doc/blob/main/ci.md), [chiller-doc/cdel.md](https://github.com/lago-morph/chiller-doc/blob/main/cdel.md) and [chiller-doc/cdep.md](https://github.com/lago-morph/chiller-doc/blob/main/cdep.md).  This page is no longer maintained.**
 
 ***
 
