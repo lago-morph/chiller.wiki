@@ -234,3 +234,19 @@ Here are some snippets from the two graphs (most of the JSON is removed)
       "title": "Request rate",
       "type": "timeseries"
 ```
+# Debugging
+It seems random if we are able to pick up the metrics in Grafana.  I have a feeling it is a sequencing issue.
+
+## Check to see that statsd exporter working
+Find IP addresses of pods
+```
+kubectl get pods -l 'app in (chiller-frontend,chiller-api)' -o custom-columns=CONTAINER:.status.podIP
+```
+```
+kubectl run -it test --image=busybox -- sh
+```
+Then in there, do a wget of the IPs you have from above:
+```
+ wget -q -O - http://10.244.0.15:9102/metrics | grep promhttp
+```
+
