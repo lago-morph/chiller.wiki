@@ -1,11 +1,7 @@
 Create a new playground on [A Cloud Guru](https://learn.acloud.guru/cloud-playground/cloud-sandboxes).
 Log into account with new incognito window.
 Open up a CloudShell.  
-Configure AWS CLI.  This MIGHT not be necessary when using CloudShell.  Should check the first time I use these instructions with a new playground.
-```
-aws configure
-```
-Copy and paste the access key ID and secret access key from the playground info page.
+AWS CLI is already configured properly.  If using a remote terminal, will need to use `aws configure` and type in the credentials from the playground launch page.
 
 Check the kubectl version (it should already be installed).  
 ```
