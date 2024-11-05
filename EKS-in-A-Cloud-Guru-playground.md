@@ -86,9 +86,9 @@ Install the 2048 game
 ```
 kubectl create namespace game-2048 --save-config
 kubectl apply -n game-2048 -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v2.8.0/docs/examples/2048/2048_full.yaml
-kubectl get ingress -n game-2048
+kubectl get ingress ingress-2048 -n game-2048 -o json | jq .status.loadBalancer.ingress[0].hostname | sed -e "s/\"//g"
 ```
 It will take a few minutes to provision the load balancer.  You can then open up the game using the ADDRESS field from the `kubectl get ingress -n game-2048` command.
 
-
+Continue here after interview https://docs.aws.amazon.com/eks/latest/userguide/quickstart.html#quickstart-persist-data
 
