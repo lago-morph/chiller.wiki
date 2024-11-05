@@ -92,3 +92,45 @@ It will take a few minutes to provision the load balancer.  You can then open up
 
 Continue here after interview https://docs.aws.amazon.com/eks/latest/userguide/quickstart.html#quickstart-persist-data
 
+What this cloud formation template creates:
+VPC
+4 subnets in 2 AZs (public and private in each)
+2 Route tables for private subnets
+2 Routes for private subnets pointing at NAT gateway
+2 Route table associations for these routes for private subnets
+1 Public route pointing at IGW
+1 Public route table
+2 Route table associations for public routes for public subnets
+
+NAT Gateway
+Elastic IP for NAT gateway
+
+Internet Gateway
+IGW Attachment to VPC
+
+IAM role for EKS control plane, includes AWS policies AmazonEKSClusterPolicy and AmazonEKSVPCResourceController, allows the EKS service to assume this role
+
+EKS Cluster
+Security group for Nodes
+Security group for cluster
+SG ingress rule for nodes to talk to each other
+SG ingress rule for nodes to talk to control plane
+SG ingress rule for control plane to talk to nodes
+
+Stuff for load balancer controller (not enumerated right now)
+
+Role for CNI - allows (I think) service account to do something on AWS (the action is sts:AssumeRoleWithWebIdentity) - role includes policy AmazonEKS_CNI_Policy
+
+Role for nodes with AWS managed roles AmazonEC2ContainerRegistryReadOnly, AmazonEKSWorkerNodePolicy and AmazonSSMManagedInstanceCore
+Managed node group for nodes, placed in the two public subnets, AMI is AL2023_x86_64_STANDARD, "ClusterName" is name of EKS cluster
+Launch template for nodes with user data as follows:
+```
+#!/bin/bash
+
+set -o errexit
+set -o pipefail
+set -o nounset
+
+touch /run/xtables.lock
+```
+
