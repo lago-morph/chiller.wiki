@@ -1,5 +1,9 @@
 Create a new playground on [A Cloud Guru](https://learn.acloud.guru/cloud-playground/cloud-sandboxes).
 
+Going to follow the instructions (mostly) at [this AWS Workshop](https://catalog.us-east-1.prod.workshops.aws/workshops/afee4679-89af-408b-8108-44f5b1065cc7/en-US).
+
+aws eks update-kubeconfig --region us-east-1 --name web-quickstart
+
 <details>
 <summary>Create cluster using CloudShell and eksctl</summary>
 Log into account with new incognito window.
