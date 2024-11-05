@@ -1,4 +1,7 @@
 Create a new playground on [A Cloud Guru](https://learn.acloud.guru/cloud-playground/cloud-sandboxes).
+
+<details>
+<summary>Create cluster using CloudShell and eksctl
 Log into account with new incognito window.
 Open up a CloudShell.  
 AWS CLI is already configured properly.  If using a remote terminal, will need to use `aws configure` and type in the credentials from the playground launch page.
@@ -129,4 +132,4 @@ set -o nounset
 
 touch /run/xtables.lock
 ```
-
+</details>
