@@ -1,0 +1,94 @@
+Create a new playground on [A Cloud Guru](https://learn.acloud.guru/cloud-playground/cloud-sandboxes).
+Log into account with new incognito window.
+Open up a CloudShell.  
+Configure AWS CLI.  This MIGHT not be necessary when using CloudShell.  Should check the first time I use these instructions with a new playground.
+```
+aws configure
+```
+Copy and paste the access key ID and secret access key from the playground info page.
+
+Check the kubectl version (it should already be installed).  
+```
+kubectl version --client
+```
+You will match the version of kubectl to the version you use for EKS.  Optionally can update kubectl using [these instructions](https://docs.aws.amazon.com/eks/latest/userguide/install-kubectl.html).
+
+Install eksctl
+```
+# for ARM systems, set ARCH to: `arm64`, `armv6` or `armv7`
+ARCH=amd64
+PLATFORM=$(uname -s)_$ARCH
+curl -sLO "https://github.com/eksctl-io/eksctl/releases/latest/download/eksctl_$PLATFORM.tar.gz"
+tar -xzf eksctl_$PLATFORM.tar.gz -C /tmp && rm eksctl_$PLATFORM.tar.gz
+sudo mv /tmp/eksctl /usr/local/bin
+```
+Ideally we would also create a custom role for the cluster, but the quickstart doesn't have that step.
+
+Install Helm
+```
+curl -fsSL -o get_helm.sh https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3
+chmod 700 get_helm.sh
+./get_helm.sh
+helm repo add bitnami https://charts.bitnami.com/bitnami
+helm repo add eks https://aws.github.io/eks-charts
+helm repo update eks
+```
+Create a file called `cluster-config.yaml` with the following contents (note this will target us-east-1):
+```
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: web-quickstart
+  region: us-east-1
+
+managedNodeGroups:
+  - name: eks-mng
+    instanceType: t3.medium
+    desiredCapacity: 2
+
+iam:
+  withOIDC: true
+  serviceAccounts:
+  - metadata:
+      name: aws-load-balancer-controller
+      namespace: kube-system
+    wellKnownPolicies:
+      awsLoadBalancerController: true
+
+addons:
+  - name: aws-ebs-csi-driver
+    wellKnownPolicies: # Adds an IAM service account
+      ebsCSIController: true
+
+cloudWatch:
+ clusterLogging:
+   enableTypes: ["*"]
+   logRetentionInDays: 30
+```
+Then create the cluster (this takes about 20 minutes):
+```
+eksctl create cluster -f cluster-config.yaml
+```
+Install the aws-load-balancer-controller
+```
+export CLUSTER_REGION=us-east-1
+export CLUSTER_VPC=$(aws eks describe-cluster --name web-quickstart --region $CLUSTER_REGION --query "cluster.resourcesVpcConfig.vpcId" --output text)       
+helm install aws-load-balancer-controller eks/aws-load-balancer-controller \
+    --namespace kube-system \
+    --set clusterName=web-quickstart \
+    --set serviceAccount.create=false \
+    --set region=${CLUSTER_REGION} \
+    --set vpcId=${CLUSTER_VPC} \
+    --set serviceAccount.name=aws-load-balancer-controller
+```
+Install the 2048 game
+```
+kubectl create namespace game-2048 --save-config
+kubectl apply -n game-2048 -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v2.8.0/docs/examples/2048/2048_full.yaml
+kubectl get ingress -n game-2048
+```
+It will take a few minutes to provision the load balancer.  You can then open up the game using the ADDRESS field from the `kubectl get ingress -n game-2048` command.
+
+
+
