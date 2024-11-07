@@ -27,7 +27,7 @@ aws eks update-kubeconfig --region $(terraform output -raw region) --name $(terr
 Ok, now we have the basic Kubernetes cluster running on AWS, and we can control it from our local Linux machine.
 
 In order to finish automating the environment instantiation process the next steps are (using Terraform):
-- Install the AWS Load Balancer Controller to have AWS provision an ALB whenever you create a k8s ingress resource
+- [Install the AWS Load Balancer Controller](https://docs.aws.amazon.com/eks/latest/userguide/lbc-helm.html) to have AWS provision an ALB whenever you create a k8s ingress resource
 - Install the Prometheus Controller and Grafana
 - Create a configuration file as part of the Grafana install to create the chiller dashboard in Grafana
 - Create first draft of the IaC documentation in chiller-doc
