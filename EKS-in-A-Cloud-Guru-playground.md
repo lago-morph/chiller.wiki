@@ -20,7 +20,7 @@ terraform apply --auto-approve
 A resource to refer to later: [AWS EKS Terraform Workshop](https://catalog.us-east-1.prod.workshops.aws/workshops/afee4679-89af-408b-8108-44f5b1065cc7/en-US).
 
 ```
-aws eks update-kubeconfig --region us-east-1 --name chiller-dev-eks
+aws eks update-kubeconfig --region $(terraform output -raw region) --name $(terraform output -raw eks_cluster_name)
 ```
 
 <details>
