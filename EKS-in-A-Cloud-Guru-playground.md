@@ -1,8 +1,27 @@
 Create a new playground on [A Cloud Guru](https://learn.acloud.guru/cloud-playground/cloud-sandboxes).
 
-Going to follow the instructions (mostly) at [this AWS Workshop](https://catalog.us-east-1.prod.workshops.aws/workshops/afee4679-89af-408b-8108-44f5b1065cc7/en-US).
+Create cluster using AWS CLI and Terraform on local Linux machine.
 
-aws eks update-kubeconfig --region us-east-1 --name web-quickstart
+On local Linux machine:
+```
+aws configure
+```
+And type in key info from playground launch page.
+
+Make sure to only use valid EC2 instance types in the playground, and not create too many instances (<= 9).  Needs to be t3.large or similar (see [this page](https://help.pluralsight.com/hc/en-us/articles/24425443133076-AWS-cloud-sandbox) in the EC2 section).
+
+(this takes 12-17 minutes)
+```
+cd ~/chiller-iac/exp/aws
+terraform init
+terraform apply --auto-approve
+```
+
+A resource to refer to later: [AWS EKS Terraform Workshop](https://catalog.us-east-1.prod.workshops.aws/workshops/afee4679-89af-408b-8108-44f5b1065cc7/en-US).
+
+```
+aws eks update-kubeconfig --region us-east-1 --name chiller-dev-eks
+```
 
 <details>
 <summary>Create cluster using CloudShell and eksctl</summary>
