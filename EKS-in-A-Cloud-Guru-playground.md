@@ -22,6 +22,31 @@ A resource to refer to later: [AWS EKS Terraform Workshop](https://catalog.us-ea
 ```
 aws eks update-kubeconfig --region $(terraform output -raw region) --name $(terraform output -raw eks_cluster_name)
 ```
+[Here](https://aws.amazon.com/blogs/containers/de-mystifying-cluster-networking-for-amazon-eks-worker-nodes/) is a great writeup on how EKS networking really works, in terms of endpoints connecting the worker nodes and the control plane, and providing access to the control plane from outside via kubectl.
+
+Ok, now we have the basic Kubernetes cluster running on AWS, and we can control it from our local Linux machine.
+
+In order to finish automating the environment instantiation process the next steps are (using Terraform):
+- Install the AWS Load Balancer Controller to have AWS provision an ALB whenever you create a k8s ingress resource
+- Install the Prometheus Controller and Grafana
+- Create a configuration file as part of the Grafana install to create the chiller dashboard in Grafana
+- Create first draft of the IaC documentation in chiller-doc
+
+Then get so we can install chiller in its own environment (default namespace) using Terraform:
+- Modify the Chiller helm files to create an ingress upon installation (does the LBC support gateway api?)
+- Install chiller helm file using terraform
+
+Then set up the simulated load part:
+- Maybe this should come from another VPC to simulate the entire path, including IGW and ALB
+- Create locust container
+- Deploy to simulate load.  This does not have to be part of a k8s cluster - it could be in ECS or maybe even a Lambda function if the tests are short enough
+
+Then create version that only does simulated load, in its own namespace, for testing.  Perhaps each namespaced instance gets its own ALB (and corresponding IP)
+- Modify grafana, prometheus operator, and chiller helm chart to support independent testing of multiple instances of the application in different namespaces
+- Install [Argo Rollouts](https://argoproj.github.io/rollouts/) and set up tests querying prometheus
+- GitHub Action to automate this process according the to CDel design
+
+
 
 <details>
 <summary>Create cluster using CloudShell and eksctl</summary>
