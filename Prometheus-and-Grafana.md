@@ -234,6 +234,47 @@ Here are some snippets from the two graphs (most of the JSON is removed)
       "title": "Request rate",
       "type": "timeseries"
 ```
+# Migrating to community helm chart
+There are three related projects for installing prometheus-operator on Kubernetes:
+- [Prometheus Operator](https://github.com/prometheus-operator/prometheus-operator) which installs just prometheus, not the entire stack
+- [kube-prometheus](https://github.com/prometheus-operator/kube-prometheus) which is intended as a full stack monitoring solution, customizable by jsonnet
+- [Prometheus community helm chart](https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack) which is intended as a Helm version of kube-prometheus
+
+I tried using the community Helm chart in the past, and for some reason I couldn't get it to work.  I understand what is going on a lot better now, so I'm going to give it another go.  This is because it seems to be more straightforward to deal with Helm charts using Terraform than it is to work with a collection of manifest files that have dependencies on each other (install CRDs first, then install the rest).  It also seems a lot cleaner, as the solutions for dealing with manifest files I've come up with all seem like dirty hacks.
+
+First get prometheus community repo and get it updated
+```
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm repo update
+```
+Install chart all gonzo-like
+```
+helm install prom-stack prometheus-community/kube-prometheus-stack
+```
+And, it had some issues that I will deal with
+- installed in default namespace instead of 'monitoring' (including CRDs) (use --set namespaceOverride=monitoring --set grafana.namespaceOverride=monitoring --set grafana.adminPassword=admin)
+- I thought Grafana didn't install - just took a while to show up (so this is fine)
+- Login to grafana is not admin/admin.
+
+Uninstall and remove CRDs
+```
+helm uninstall prom-stack
+kubectl delete crd alertmanagerconfigs.monitoring.coreos.com
+kubectl delete crd alertmanagers.monitoring.coreos.com
+kubectl delete crd podmonitors.monitoring.coreos.com
+kubectl delete crd probes.monitoring.coreos.com
+kubectl delete crd prometheusagents.monitoring.coreos.com
+kubectl delete crd prometheuses.monitoring.coreos.com
+kubectl delete crd prometheusrules.monitoring.coreos.com
+kubectl delete crd scrapeconfigs.monitoring.coreos.com
+kubectl delete crd servicemonitors.monitoring.coreos.com
+kubectl delete crd thanosrulers.monitoring.coreos.com
+```
+Try again
+```
+helm install prom-stack prometheus-community/kube-prometheus-stack --set namespaceOverride=monitoring --set grafana.namespaceOverride=monitoring --set grafana.adminPassword=admin --set kube-state-metrics.namespaceOverride=monitoring --set prometheus-node-exporter.namespaceOverride=monitoring --create-namespace
+```
+
 # Debugging
 It seems random if we are able to pick up the metrics in Grafana.  I have a feeling it is a sequencing issue.
 
