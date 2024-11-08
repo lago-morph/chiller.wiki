@@ -306,3 +306,9 @@ In this case, that showed me that it was looking for a particular label for Serv
       release: prom-stack
 ```
 There are similar rules for scrapes, rules, probes, and podMonitors.
+
+I fixed this with:
+```
+kubectl label servicemonitors.monitoring.coreos.com -n default --all release=prom-stack
+```
+Note that this targets all `ServiceMonitor` CRDs in the `default` namespace.  The ones installed with the prometheus helm chart are in the `monitoring` namespace.
