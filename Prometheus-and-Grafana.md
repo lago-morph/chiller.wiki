@@ -290,4 +290,19 @@ Then in there, do a wget of the IPs you have from above:
 ```
  wget -q -O - http://10.244.0.15:9102/metrics | grep promhttp
 ```
+## Check to see if the prometheus operator is looking at your ServiceMonitor CRDs
+There is a CRD which configures the pometheus operator.  It is of type `prometheuses.monitoring.coreos.com`.  
+I was able to look at mine with
+```
+kubectl get prometheuses.monitoring.coreos.com -n monitoring prom-stack-kube-prometheus-prometheus -o yaml | less
+```
+Depending on the version of the kube-prometheus stack that is installed (via manifests or helm chart) the specifics may be different. 
 
+In this case, that showed me that it was looking for a particular label for ServiceMonitor objects that it would monitor:
+```
+  serviceMonitorNamespaceSelector: {}
+  serviceMonitorSelector:
+    matchLabels:
+      release: prom-stack
+```
+There are similar rules for scrapes, rules, probes, and podMonitors.
