@@ -272,7 +272,7 @@ kubectl delete crd thanosrulers.monitoring.coreos.com
 ```
 Try again
 ```
-helm install prom-stack prometheus-community/kube-prometheus-stack --set namespaceOverride=monitoring --set grafana.namespaceOverride=monitoring --set grafana.adminPassword=admin --set kube-state-metrics.namespaceOverride=monitoring --set prometheus-node-exporter.namespaceOverride=monitoring --create-namespace
+ helm install prom-stack prometheus-community/kube-prometheus-stack --set grafana.adminPassword=admin --create-namespace --namespace monitoring
 ```
 
 # Debugging
