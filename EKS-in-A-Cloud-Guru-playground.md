@@ -80,7 +80,7 @@ It also does not work with the tutorial terraform config.  WTF is happening.
 
 I will bring up both clusters, the one with CloudFormation that seems to work, and the one with Terraform that seems to not work, and compare configs in side-by-side windows.
 
-
+Aaaand... the problem is that the default node-to-node security group was only open on port 443 (among some others), but not port 80.  Great.  So I opened that port, and now the diagnostic routine works.  Sigh.
 
 
 <details>
