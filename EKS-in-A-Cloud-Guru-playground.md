@@ -73,8 +73,12 @@ One difference I'm noting is that this cluster has only the public endpoint enab
 
 Try deleting this cluster, then creating with Terraform.  See if there is some left over roles or something that made it work before.  I also removed the .terraform directory.  Maybe one of the providers is wonky?  Commented out the providers except for AWS.  I may have restructured the providers.tf directory since the last time it worked.
 
-Also, created another cluster using a tutorial AWS EKS configuration.  Maybe one will work and the other won't, giving me a clue.
+Test routine did not work on my mainline TF config, even with a bunch of stuff commented out.
 
+Also, created another cluster using a tutorial AWS EKS configuration.  Maybe one will work and the other won't, giving me a clue.
+It also does not work with the tutorial terraform config.  WTF is happening.
+
+I will bring up both clusters, the one with CloudFormation that seems to work, and the one with Terraform that seems to not work, and compare configs in side-by-side windows.
 
 
 
