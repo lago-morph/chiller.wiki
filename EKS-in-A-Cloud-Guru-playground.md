@@ -47,6 +47,37 @@ Then create version that only does simulated load, in its own namespace, for tes
 - GitHub Action to automate this process according the to CDel design
 
 
+# Having difficulty...
+At some point my IaC Terraform config for AWS EKS just stopped working.
+
+Here is the diagnostics I do to see that pods can talk to each other (works fine in Minikube)
+```
+kubectl run nginx --image=nginx
+kubectl expose pod nginx --port=80
+kubectl run -it --rm test --image=busybox -- /bin/sh
+```
+Then in the test pod:
+```
+wget -O - -q nginx
+```
+
+This should get the default index.html for nginx.  For some reason, this doesn't work with my EKS Terraform configuration.  Note that this DOES work if I first forward the ngingx service to my local machine using `kubectl port-forward`, then run it locally.  Going to follow the below instructions to create an EKS cluster using eksctl and CloudFormation, and see if it works there.  Then work my way backwards I guess.
+
+Note, I got the following message while installing:
+```
+2024-11-11 02:19:19 [!]  recommended policies were found for "vpc-cni" addon, but since OIDC is disabled on the cluster, eksctl cannot configure the requested permissions; the recommended way to provide IAM permissions for "vpc-cni" addon is via pod identity associations; after addon creation is completed, add all recommended policies to the config file, under `addon.PodIdentityAssociations`, and run `eksctl update addon`
+```
+Note that with this cluster the test procedure worked.
+
+One difference I'm noting is that this cluster has only the public endpoint enabled, rather than both public and private.  Even when changing this setting, the test routine still worked.
+
+Try deleting this cluster, then creating with Terraform.  See if there is some left over roles or something that made it work before.  I also removed the .terraform directory.  Maybe one of the providers is wonky?  Commented out the providers except for AWS.  I may have restructured the providers.tf directory since the last time it worked.
+
+Also, created another cluster using a tutorial AWS EKS configuration.  Maybe one will work and the other won't, giving me a clue.
+
+
+
+
 
 <details>
 <summary>Create cluster using CloudShell and eksctl</summary>
