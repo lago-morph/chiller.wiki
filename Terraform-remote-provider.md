@@ -5,7 +5,7 @@ Playing around with using a remote provider for Terraform.
 export S3B=twinkiestatebucket-`openssl rand -hex 10`
 export DDBNAME=terraformstatelock
 export DDBKEY=LockID
-export REGION='aws configure get region`
+export REGION=`aws configure get region`
 aws s3 mb s3://$S3B
 aws dynamodb create-table \
   --table-name $DDBNAME \
@@ -24,4 +24,5 @@ terraform {
   }
 }
 EOF
+terraform fmt
 ```
