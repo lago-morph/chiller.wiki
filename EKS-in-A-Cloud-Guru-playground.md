@@ -1,5 +1,6 @@
-## This is obsolete, and should only be referred to for historical curiosity.  [This](https://github.com/lago-morph/chiller-doc/blob/main/demos/aws.md) is the current up-to-date version.
-
+# Deprecated
+This is obsolete, and should only be referred to for historical curiosity.  [This](https://github.com/lago-morph/chiller-doc/blob/main/demos/aws.md) is the current up-to-date version.
+# Old stuff
 Create a new playground on [A Cloud Guru](https://learn.acloud.guru/cloud-playground/cloud-sandboxes).
 
 Create cluster using AWS CLI and Terraform on local Linux machine.
