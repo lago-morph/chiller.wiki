@@ -7,7 +7,8 @@ Start with fresh Vagrantfile: `vagrant init ubuntu/jammy64`, `vagrant up`, `vagr
 
 Pasting into a Powershell terminal doesn't work the same way as with PuTTY.  When I paste a multi-line thing, the shell only executes the first one, and throws away the rest.  I don't know if I'm doing something wrong or it is a setting. Annoying.
 
-Do what is needed to get Jenkins running.  
+Do what is needed to get Jenkins running.  Using [this](https://www.jenkins.io/doc/book/installing/linux/) web page as reference.
+
 Installing openjdk-21-jre takes a LONG time.  Should build a box with Packer to make this fast.
 ```
 sudo apt install fontconfig openjdk-21-jre -y
@@ -19,4 +20,27 @@ echo "deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc]" \
 sudo apt-get update
 sudo apt-get install jenkins
 ```
+Manually added a port forward using the virtual box GUI from 8080 on the guest to 8080 on the host.
+Grabbed the admin password from this file on the guest: `/var/lib/jenkins/secrets/initialAdminPassword`
+On the page that comes up, installed suggested plugins.
+Created admin user admin/admin.
+Accepted default value for Jenkins URL (127.0.0.1:8080)
+
+Now shift over to [guided tour](https://www.jenkins.io/doc/pipeline/tour/getting-started/) tutorial.
+- Installed Docker Pipeline plugin
+- Restarted Jenkins with `sudo systemctl restart jenkins` (which takes a long time for some reason)
+- Created the lago-morph/jenkins-test repository as a public repo
+  - And this is where the whole packer/vagrant thing breaks down a bit.  I don't have my private keys installed on this throwaway environment.  What I probably need to do is keep them in my user directory on Windows somewhere, and when I bring up a machine with Vagrant it just copies them over, and does the git config as well.  Since I don't want to mess with this right now, I will bring up my normal VMWare Linux box and do the git stuff from there.
+  - Add the suggested python version of a Jenkinsfile to the repo and push it back up to github
+- Create a multi-branch pipeline called jenkins-test, and provide the information for the above git repository.
+  - It ran the build queue job quickly, and is sitting at the build executor status build and just sort of waiting there...
+- Docker not installed on my vagrant machine.  Get that installed, since it is trying to use Docker to "run" the build pipeline
+  - `sudo apt install docker.io -y`
+
+
+
+
+
+
+
 
