@@ -83,6 +83,38 @@ vagrant up
 vagrant ssh
 ```
 
+Web page is now available at [127.0.0.1:8080](http://127.0.0.1:8080).
+
+Using the web interface, logged in and created an admin user (admin/admin) and installed the default plugins.
+
+# Test vagrant box using Jenkins CLI
+
+Set up environment variables and download the [Jenkins CLI](https://www.jenkins.io/doc/book/managing/cli/) from the Jenkins server process.
+```
+export JENKINS_URL=http://127.0.0.1:8080
+export JENKINS_USER_ID=admin
+export JENKINS_API_TOKEN=admin
+wget $JENKINS_URL/jnlpJars/jenkins-cli.jar
+```
+
+Do a simple CLI command to make sure it works (this just lists the commands available)
+```
+java -jar jenkins-cli.jar help
+```
+Install docker-workflow plugin and restart
+```
+java -jar jenkins-cli.jar install-plugin docker-workflow -restart
+```
+
+Do the manual stuff from the tutorial, then grab the XML configs so I can do it from the command line.
+
+
+
+
+
+
+
+
 
 
 
