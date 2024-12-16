@@ -1,5 +1,6 @@
-Want to learn a bit more about both Jenkins and Vagrant.  So I'll spin up a Vagrant box and do the experimentation there. 
+# Manual install using Vagrant and fresh Ubuntu 22.04 image
 
+Want to learn a bit more about both Jenkins and Vagrant.  So I'll spin up a Vagrant box and do the experimentation there. 
 
 Start with fresh Vagrantfile: `vagrant init ubuntu/jammy64`, `vagrant up`, `vagrant ssh`.  Note, I have not found a Canonical or Hashicorp noble box, so I'll stick with 22.04 (jammy) for now.
 
@@ -41,6 +42,10 @@ Now shift over to [guided tour](https://www.jenkins.io/doc/pipeline/tour/getting
   - Then the pipeline run was successful (downloaded python docker image, ran python --version)
 - In Manage Jenkins/System I set the GitHub rate limit to be only when at or near limit.  I don't need that for testing.
 
+Finished up the tutorial
+
+# Get git running on Windows
+
 Took a side trip (all of this is on Windows)
 - Set up git for Windows
   - Download binary from git-scm.com
@@ -52,6 +57,11 @@ Took a side trip (all of this is on Windows)
 - Set up git authorization
   - `gh auth login` (and this time I could do it through web browser, which was easier)
 
+# Build custom Jenkins box for Vagrant
+
+Using Packer, was able to create a custom Vagrant box that has all the steps in the manual install except for mapping the port and adding the vagrant user to the docker group (it does add the jenkins user to this group).
+
+I will do the port mapping in the Vagrantfile, because that is sort of a user preference thing, rather than something I want to bake into the box.
 
 
 
