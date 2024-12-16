@@ -41,6 +41,16 @@ Now shift over to [guided tour](https://www.jenkins.io/doc/pipeline/tour/getting
   - Then the pipeline run was successful (downloaded python docker image, ran python --version)
 - In Manage Jenkins/System I set the GitHub rate limit to be only when at or near limit.  I don't need that for testing.
 
+Took a side trip (all of this is on Windows)
+- Set up git for Windows
+  - Download binary from git-scm.com
+  - `git config --global user.name "Jonathan Manton"`
+  - `git config --global user.email "jonathan@manton.com"`
+- Install [winget-cli](https://github.com/microsoft/winget-cli) (part of the [AppInstaller](https://apps.microsoft.com/detail/9nblggh4nns1?hl=en-US&gl=US) package on the Microsoft Store)
+- Install gh-cli with winget
+  - `winget install --id GitHub.cli`
+- Set up git authorization
+  - `gh auth login` (and this time I could do it through web browser, which was easier)
 
 
 
