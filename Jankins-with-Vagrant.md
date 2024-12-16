@@ -59,7 +59,7 @@ Took a side trip (all of this is on Windows)
 
 # Build custom Jenkins box for Vagrant
 
-Using Packer, was able to create a custom Vagrant box that has all the steps in the manual install except for mapping the port and adding the vagrant user to the docker group (it does add the jenkins user to this group).
+Using Packer, was able to create a custom Vagrant box that has all the steps in the manual install except for mapping the port and adding the vagrant user to the docker group (it does add the jenkins user to this group).  This is all in the [jenkins-test](https://github.com/lago-morph/jenkins-test) public repository in the packer directory.
 
 I will do the port mapping in the Vagrantfile, because that is sort of a user preference thing, rather than something I want to bake into the box.
 
