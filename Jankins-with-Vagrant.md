@@ -35,7 +35,14 @@ Now shift over to [guided tour](https://www.jenkins.io/doc/pipeline/tour/getting
 - Create a multi-branch pipeline called jenkins-test, and provide the information for the above git repository.
   - It ran the build queue job quickly, and is sitting at the build executor status build and just sort of waiting there...
 - Docker not installed on my vagrant machine.  Get that installed, since it is trying to use Docker to "run" the build pipeline
+  - you would think it would provide an error, rather than just spinning on the pipeline...
   - `sudo apt install docker.io -y`
+  - was getting permission errors, had to `sudo usermod -aG docker vagrant` then `newgrp docker` and it fixed it for the vagrant user.  Do the same thing, I may have to restart Jenkins, we will see.  Yes, have to restart Jenkins, as the running process is not associated with the group.
+  - Then the pipeline run was successful (downloaded python docker image, ran python --version)
+- In Manage Jenkins/System I set the GitHub rate limit to be only when at or near limit.  I don't need that for testing.
+
+
+
 
 
 
