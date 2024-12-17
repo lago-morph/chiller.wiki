@@ -108,6 +108,13 @@ java -jar jenkins-cli.jar install-plugin docker-workflow -restart
 
 Do the manual stuff from the tutorial, then grab the XML configs so I can do it from the command line.
 
+Had to disable Git connection throttling unless near limit.  Could not figure out how to do that anywhere but the web interface.  Looked through /usr/lib/jenkins file, and diffed config.xml before and after, and it wasn't obvious (unless the thing I turned off was the `hudson.util.DoubleLaunchChecker`).
+
+Ok, my idea of creating things manually, then dumping the XML ran into the fact that it inserts tons of default stuff when created, and the XML file is big enough that you can't easily comprehend it.
+
+Suffice to say that I followed the tutorial, and the box is running Docker-based pipeline jobs (`docker-workflow` plugin) with no problems.
+
+
 
 
 
