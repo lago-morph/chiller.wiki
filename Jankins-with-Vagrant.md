@@ -110,6 +110,12 @@ Do the manual stuff from the tutorial, then grab the XML configs so I can do it 
 
 Had to disable Git connection throttling unless near limit.  Could not figure out how to do that anywhere but the web interface.  Looked through `/usr/lib/jenkins` directory, and diffed `config.xml` before and after, and it wasn't obvious (unless the thing I turned off was the `hudson.util.DoubleLaunchChecker` which might have been it).  Not going to spend any more time on this.  
 
+EDIT - found a couple of ways to do this:
+ - Groovy init scripts (page linked below says this is advanced and error prone)
+ - The [Jenkins Configuration as Code](https://www.jenkins.io/doc/book/managing/casc/) (JCasC) plugin which uses a yaml file that can be changed on the filesystem and Jenkins can then be told to apply that configuration.
+
+Related to configuration, it seems if you define Jenkinsfiles in a set of GitHub repositories, it can scan them and create jobs for you.
+
 My idea of creating things manually, then dumping the XML ran into the fact that it inserts tons of default stuff when created, and the XML file is big enough that you can't easily comprehend it.
 
 Got the XML with
